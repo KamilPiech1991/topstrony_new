@@ -38,7 +38,7 @@ const label = states.map((s) => s.t).join(' ');
   .ph-layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 6%;background:var(--bg);color:var(--fg);visibility:hidden}
   .ph-layer.is-cur,.ph-layer.is-next{visibility:visible}
   .ph-layer.is-next{z-index:2}
-  .ph-t{margin:0;font-family:Poppins,system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.95;font-size:clamp(38px,7.4vw,118px);text-align:center;max-width:17ch;text-wrap:balance}
+  .ph-t{margin:0;font-family:Poppins,system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.95;font-size:clamp(32px,6.2vw,98px);text-align:center;max-width:17ch;text-wrap:balance}
   .ph-sub{margin:0;font-size:clamp(10px,1vw,13px);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sub);opacity:.75}
   .ph-rope{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none}
   .ph-rope circle{fill:var(--rope,#0A0E0B);transition:fill .3s}
@@ -55,7 +55,7 @@ const label = states.map((s) => s.t).join(' ');
   .ph-btn-w{background:#FFFFFF;color:#0A0E0B;border:2px solid #0A0E0B}
   .ph-hint{position:absolute;left:18px;bottom:14px;z-index:5;font-size:12px;font-weight:600;letter-spacing:.04em;color:#fff;background:rgba(10,14,11,.55);padding:6px 10px;border-radius:999px;pointer-events:none;transition:opacity .4s}
   .ph.is-touched .ph-hint{opacity:0}
-  @media (max-width:640px){:global(.hero.hero-ph > .wrap){margin-top:40px}.ph-ctas{flex-direction:column;width:calc(100% - 40px);bottom:72px}.ph-btn{width:100%}.ph-hint{bottom:24px}.ph-stage{min-height:420px}.ph-t{font-size:clamp(36px,11.5vw,54px)}}
+  @media (max-width:640px){:global(.hero.hero-ph > .wrap){margin-top:40px}.ph-ctas{flex-direction:column;width:calc(100% - 40px);bottom:72px}.ph-btn{width:100%}.ph-hint{bottom:24px}.ph-stage{min-height:420px}.ph-t{font-size:clamp(30px,9.5vw,44px)}}
 </style>
 
 <script>
@@ -74,9 +74,12 @@ const label = states.map((s) => s.t).join(' ');
       if (hdr) stage.style.setProperty('--ph-top', hdr.offsetHeight + 'px');
       W = stage.clientWidth; H = stage.clientHeight; tw = tile.offsetWidth;
       off = 2;
-      L = Math.min(H * 0.56, W / 2 - tw * 1.25);
+      const narrow = W < 700;
+      L = narrow ? H * 0.5 : Math.min(H * 0.56, W / 2 - tw * 1.25);
       need = Math.atan((W / 2) / (off + H));
-      AMP = 85 * Math.PI / 180; // 170° łącznie
+      // komputer: 170° łącznie; telefon: węższe wahanie, logo wisi nad hasłem
+      AMP = narrow ? Math.min(Math.max(need * 1.15, 0.3), Math.asin(Math.min(0.99, (W / 2 - tw * 0.6) / L))) : 85 * Math.PI / 180;
+      if (AMP < need) AMP = need * 1.05;
     };
     measure();
     stage.style.setProperty('--rope', layers[0].style.getPropertyValue('--fg'));
