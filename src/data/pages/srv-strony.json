@@ -11,9 +11,9 @@
   "short": "Strony internetowe",
   "h1": "Tworzenie stron internetowych dla firm",
   "metaTitle": "Tworzenie stron internetowych dla firm | top.strony",
-  "metaDesc": "Szybkie strony firmowe w Astro i WordPressie, gotowe pod Google i AI. Projekt od zera, SEO od startu, opieka po publikacji. Bezpłatna wycena w 24 h.",
+  "metaDesc": "Szybkie strony firmowe w Astro i WordPressie od 3 500 zł netto, gotowe pod Google i AI. Projekt od zera, SEO od startu, opieka po publikacji. Wycena w 24 h.",
   "lead": "Projektujemy i kodujemy strony firmowe, które wyglądają dobrze, ale przede wszystkim ładują się w ułamku sekundy, są gotowe pod Google i prowadzą klienta do telefonu.",
-  "answer": "Tworzenie strony internetowej w top.strony to projekt od zera: analiza konkurencji, makieta UX, projekt graficzny w Figmie, kodowanie w Astro lub WordPressie oraz SEO on-page od pierwszego dnia. Wizytówka powstaje w 2–3 tygodnie, rozbudowany serwis w 1–2 tygodnie. Wycenę dostajesz w 24 godziny.",
+  "answer": "Tworzenie strony internetowej w top.strony to projekt od zera: analiza konkurencji, makieta UX, projekt graficzny w Figmie, kodowanie w Astro lub WordPressie oraz SEO on-page od pierwszego dnia. Wizytówka powstaje w 2–3 tygodnie, rozbudowany serwis w 1–2 tygodnie. Wycenę dostajesz w 24 godziny. Strona firmowa kosztuje od 3 500 zł netto (faktura VAT), a dokładną cenę z zakresem i terminem podajemy po rozmowie o projekcie.",
   "facts": [
    [
     "1–3 tyg.",
@@ -24,8 +24,8 @@
     "technologie"
    ],
    [
-    "24 h",
-    "bezpłatna wycena"
+    "od 3 500 zł",
+    "netto, faktura VAT"
    ]
   ],
   "defT": "Ładny samochód z silnikiem gruchota",
@@ -161,7 +161,7 @@
    ],
    [
     "Ile kosztuje strona internetowa dla firmy?",
-    "Cena zależy od liczby podstron, technologii i tego, czy piszemy treści. Po krótkiej rozmowie przygotowujemy wycenę w 24 godziny, z zakresem i terminem na piśmie."
+    "Strona firmowa kosztuje od 3 500 zł netto, a sklep internetowy od 5 500 zł netto. Wystawiamy fakturę VAT. Ostateczna cena zależy od liczby podstron, technologii i tego, czy piszemy treści. Po krótkiej rozmowie przygotowujemy wycenę w 24 godziny, z zakresem i terminem na piśmie."
    ],
    [
     "WordPress czy strona pisana kodem?",
@@ -486,7 +486,7 @@
   },
   {
    "q": "Ile kosztuje strona internetowa dla firmy?",
-   "a": "Cena zależy od liczby podstron, technologii i tego, czy piszemy treści. Po krótkiej rozmowie przygotowujemy wycenę w 24 godziny, z zakresem i terminem na piśmie.",
+   "a": "Strona firmowa kosztuje od 3 500 zł netto, a sklep internetowy od 5 500 zł netto. Wystawiamy fakturę VAT. Ostateczna cena zależy od liczby podstron, technologii i tego, czy piszemy treści. Po krótkiej rozmowie przygotowujemy wycenę w 24 godziny, z zakresem i terminem na piśmie.",
    "open": false,
    "closed": true,
    "i": "1"
@@ -594,7 +594,7 @@
   },
   {
    "t": "Strony internetowe Piaseczno",
-   "d": "Robimy strony dla firm z Piaseczna i okolic. Biuro przy ul. Strusiej 3C, spotkanie na miejscu, strona od 3 000 zł netto.",
+   "d": "Robimy strony dla firm z Piaseczna i okolic. Biuro przy ul. Strusiej 3C, spotkanie na miejscu, strona od 3 500 zł netto.",
    "href": "/uslugi/strony-internetowe/piaseczno/",
    "bg": "background: linear-gradient(155deg, #3B7A2A 0%, #23461C 55%, #17301A 100%)",
    "icon": "M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5",

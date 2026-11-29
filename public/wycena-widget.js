@@ -60,7 +60,7 @@
       text: "Czego dokładnie potrzebujesz?",
       opts: [
         { id: "card", label: "Prosta strona-wizytówka", icon: "doc", next: "content", price: "strona-wizytówka od 2 400 zł netto", react: "Wizytówka to szybki i niedrogi start w sieci." },
-        { id: "company", label: "Strona firmowa", icon: "laptop", next: "content", price: "strona firmowa od 3 000 zł netto", react: "Strona firmowa powstaje zwykle w 1–3 tygodnie." },
+        { id: "company", label: "Strona firmowa", icon: "laptop", next: "content", price: "strona firmowa od 3 500 zł netto", react: "Strona firmowa powstaje zwykle w 1–3 tygodnie." },
         { id: "landing", label: "Landing page pod kampanię", icon: "target", next: "content", react: "Landing page to szybki start pod reklamy." },
         { id: "shop", label: "Sklep internetowy", icon: "cart", next: "content", price: "sklep internetowy od 5 500 zł netto", react: "Sklep zwykle zajmuje 3–6 tygodni, z płatnościami i kurierami." },
         { id: "redesign", label: "Odświeżenie obecnej strony", icon: "refresh", next: "content", react: "Redesign to często najszybszy sposób na więcej zapytań." }
@@ -92,7 +92,7 @@
     full: {
       text: "Co firma ma już dziś?",
       opts: [
-        { id: "zero", label: "Nic, startujemy od zera", icon: "rocket", next: "when", price: "strona firmowa od 3 000 zł netto, a potem pozycjonowanie lokalne od 1 200 zł netto miesięcznie", react: "Poprowadzimy wszystko: marka, strona, ruch." },
+        { id: "zero", label: "Nic, startujemy od zera", icon: "rocket", next: "when", price: "strona firmowa od 3 500 zł netto, a potem pozycjonowanie lokalne od 1 200 zł netto miesięcznie", react: "Poprowadzimy wszystko: marka, strona, ruch." },
         { id: "noleads", label: "Stronę, ale bez zapytań", icon: "laptop", next: "when", price: "pozycjonowanie lokalne od 1 200 zł netto miesięcznie", react: "Najpierw sprawdzimy, co blokuje zapytania." },
         { id: "noresults", label: "Stronę i reklamy, bez efektów", icon: "trend", next: "when", price: "prowadzenie Google Ads od 1 200 zł netto miesięcznie i pozycjonowanie lokalne od 1 200 zł netto miesięcznie", react: "Zrobimy audyt całego lejka i ułożymy plan." }
       ]

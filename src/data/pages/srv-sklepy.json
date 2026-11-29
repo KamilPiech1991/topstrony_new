@@ -9,9 +9,9 @@
   "short": "Sklepy e-commerce",
   "h1": "Sklepy internetowe WooCommerce i Shopify dla firm",
   "metaTitle": "Sklepy internetowe WooCommerce i Shopify | top.strony",
-  "metaDesc": "Projektujemy sklepy WooCommerce i Shopify z płatnościami, kurierami i SEO od startu. Feed do Merchant Center i kampanie produktowe. Wycena w 24 h.",
+  "metaDesc": "Sklepy WooCommerce i Shopify od 5 500 zł netto, z płatnościami, kurierami i SEO od startu. Feed do Merchant Center i kampanie produktowe. Wycena w 24 h.",
   "lead": "Budujemy sklepy, które sprzedają: z wygodnym koszykiem, płatnościami online, integracją kurierów i kartami produktów przygotowanymi pod Google od pierwszego dnia.",
-  "answer": "Sklep internetowy w top.strony to projekt UX koszyka i kart produktów, wdrożenie WooCommerce lub Shopify, integracja płatności i kurierów, SEO kategorii oraz feed do Google Merchant Center. Sklep startowy powstaje w 3–4 tygodnie, rozbudowany w 5–6 tygodni. Technologię dobieramy do liczby produktów i budżetu.",
+  "answer": "Sklep internetowy w top.strony to projekt UX koszyka i kart produktów, wdrożenie WooCommerce lub Shopify, integracja płatności i kurierów, SEO kategorii oraz feed do Google Merchant Center. Sklep startowy powstaje w 3–4 tygodnie, rozbudowany w 5–6 tygodni. Technologię dobieramy do liczby produktów i budżetu. Sklep internetowy kosztuje od 5 500 zł netto (faktura VAT), a dokładną cenę z zakresem i terminem podajemy po rozmowie o projekcie.",
   "facts": [
    [
     "3–6 tyg.",
@@ -22,8 +22,8 @@
     "platformy"
    ],
    [
-    "24 h",
-    "bezpłatna wycena"
+    "od 5 500 zł",
+    "netto, faktura VAT"
    ]
   ],
   "defT": "Sklep przyjazny dla Google od pierwszego dnia",
@@ -147,6 +147,10 @@
    ]
   ],
   "faqs": [
+   [
+    "Ile kosztuje sklep internetowy?",
+    "Sklep internetowy kosztuje od 5 500 zł netto (faktura VAT). Ostateczna cena zależy od liczby produktów, platformy, integracji z hurtownią lub ERP i tego, czy przenosimy dane ze starego sklepu. Wycenę z zakresem i terminem przygotowujemy w 24 godziny."
+   ],
    [
     "Ile trwa zrobienie sklepu internetowego?",
     "Sklep startowy do 100 produktów powstaje w 3–4 tygodnie, sklep z wariantami i integracjami w 5–6 tygodni."
@@ -442,53 +446,60 @@
  ],
  "svcFaqs": [
   {
-   "q": "Ile trwa zrobienie sklepu internetowego?",
-   "a": "Sklep startowy do 100 produktów powstaje w 3–4 tygodnie, sklep z wariantami i integracjami w 5–6 tygodni.",
+   "q": "Ile kosztuje sklep internetowy?",
+   "a": "Sklep internetowy kosztuje od 5 500 zł netto (faktura VAT). Ostateczna cena zależy od liczby produktów, platformy, integracji z hurtownią lub ERP i tego, czy przenosimy dane ze starego sklepu. Wycenę z zakresem i terminem przygotowujemy w 24 godziny.",
    "open": true,
    "closed": false,
    "i": "0"
+  },
+  {
+   "q": "Ile trwa zrobienie sklepu internetowego?",
+   "a": "Sklep startowy do 100 produktów powstaje w 3–4 tygodnie, sklep z wariantami i integracjami w 5–6 tygodni.",
+   "open": false,
+   "closed": true,
+   "i": "1"
   },
   {
    "q": "WooCommerce czy Shopify, co wybrać?",
    "a": "WooCommerce daje pełną kontrolę i brak abonamentu, Shopify szybki start bez obsługi technicznej. Doradzamy po rozmowie o liczbie produktów, budżecie i tym, kto będzie prowadził sklep.",
    "open": false,
    "closed": true,
-   "i": "1"
+   "i": "2"
   },
   {
    "q": "Jakie płatności można podłączyć?",
    "a": "Najczęściej Przelewy24 lub PayU z BLIK-iem, kartami i szybkimi przelewami. Konfigurujemy i testujemy je przed startem.",
    "open": false,
    "closed": true,
-   "i": "2"
+   "i": "3"
   },
   {
    "q": "Czy sklep będzie widoczny w Google Zakupach?",
    "a": "Tak, przygotowujemy feed do Google Merchant Center. Produkty mogą pojawiać się w bezpłatnych wynikach Zakupów i w kampaniach produktowych.",
    "open": false,
    "closed": true,
-   "i": "3"
+   "i": "4"
   },
   {
    "q": "Czy mogę przenieść sklep z innej platformy?",
    "a": "Tak. Przenosimy produkty, kategorie i klientów oraz ustawiamy przekierowania 301, żeby nie stracić pozycji w Google.",
    "open": false,
    "closed": true,
-   "i": "4"
+   "i": "5"
   },
   {
    "q": "Kto będzie dodawał produkty?",
    "a": "Ty albo my. Dostajesz panel i szkolenie, a jeśli wolisz, dodajemy produkty w ramach opieki.",
    "open": false,
    "closed": true,
-   "i": "5"
+   "i": "6"
   },
   {
    "q": "Czy pomagacie w promocji sklepu po starcie?",
    "a": "Tak. Prowadzimy SEO sklepu, kampanie Google Ads (w tym produktowe) i Meta Ads.",
    "open": false,
    "closed": true,
-   "i": "6"
+   "i": "7"
   }
  ],
  "svcSteps": [
