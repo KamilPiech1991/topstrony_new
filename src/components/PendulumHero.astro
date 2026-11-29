@@ -76,7 +76,7 @@ const label = states.map((s) => s.t).join(' ');
       off = 2;
       L = H * 0.56;
       need = Math.atan((W / 2) / (off + H));
-      AMP = Math.min(need * 1.12, Math.asin(Math.min(0.99, (W / 2 - tw * 0.9) / L)));
+      AMP = Math.min(Math.max(need * 1.15, 1.05), Math.asin(Math.min(0.99, (W / 2 - tw * 0.55) / L)));
       if (AMP < need) AMP = need * 1.02;
     };
     measure();
