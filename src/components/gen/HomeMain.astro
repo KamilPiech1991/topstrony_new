@@ -7,7 +7,8 @@ const { v } = Astro.props;
 ---
 <main id="main">
   <!-- ============ 2. HERO ============ -->
-  <section class="hero" aria-labelledby="hero-h1">
+  <section class="hero hero-ph" aria-labelledby="hero-h1">
+    <PendulumHero />
     <div class="wrap">
       <p class="eyebrow h-in" style="display: inline-flex; align-items: center; gap: 10px; color: var(--muted)"><span style="width: 6px; height: 6px; border-radius: 50%; background: #60AD26"></span>Agencja marketingowa z Piaseczna</p>
       <h1 id="hero-h1" class="h h-in">Strony, SEO i reklamy, które <span style="color: #60AD26">przyprowadzają klientów</span></h1>
@@ -22,7 +23,6 @@ const { v } = Astro.props;
         <span><strong>8 lat</strong> w IT i marketingu</span>
       </div>
     </div>
-    <PendulumHero />
     <div class="hero-strip h-in">
       <p class="strip-label">Zaufali nam</p>
       <div class="marquee">
