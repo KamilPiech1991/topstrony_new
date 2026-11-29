@@ -67,6 +67,8 @@ def gen(name, tpl):
         code = code.replace('      <div class="foot-bot">', '      <div class="foot-partners"><span class="foot-t" style="margin:0">Jesteśmy partnerem</span><PartnerBadges variant="foot" /></div>\n      <div class="foot-bot">', 1)
     if name == 'HomeMain':
         code = code.replace("const { v } = Astro.props;", "import PartnerBadges from '../PartnerBadges.astro';\nimport AiConsultant from '../AiConsultant.astro';\nconst { v } = Astro.props;", 1)
+        code = code.replace("import AiConsultant from '../AiConsultant.astro';\n", "import AiConsultant from '../AiConsultant.astro';\nimport PendulumHero from '../PendulumHero.astro';\n", 1)
+        code = code.replace('    <div class="hero-strip h-in">', '    <PendulumHero />\n    <div class="hero-strip h-in">', 1)
         code = code.replace('<span class="wm"><span class="wi">robią</span></span> <span class="wm"><span class="wi">projekt</span></span>', '<span class="wm"><span class="wi">robią</span></span> <span class="wm"><span class="wi">twój</span></span> <span class="wm"><span class="wi">projekt</span></span>', 1)
         code = code.replace("  <!-- ============ BANER 3 ============ -->", "  <AiConsultant />\n\n  <!-- ============ BANER 3 ============ -->", 1)
         code = code.replace("  <!-- ============ BANER 2 ============ -->", '  <!-- ============ PARTNERZY ============ -->\n  <section id="partnerzy" class="sec-partners" aria-labelledby="partnerzy-h">\n    <div class="wrap">\n      <p id="partnerzy-h" class="eyebrow scr" style="text-align:center">Certyfikowany partner Google i Meta</p>\n      <div class="rv"><PartnerBadges variant="home" /></div>\n    </div>\n  </section>\n\n  <!-- ============ BANER 2 ============ -->', 1)
