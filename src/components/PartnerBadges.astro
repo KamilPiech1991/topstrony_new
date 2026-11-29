@@ -1,6 +1,6 @@
 ---
 // Odznaki partnerskie (Google Partner, Meta Business Partner) w kolorystyce strony (maska + kolor motywu)
-interface Props { variant?: 'foot' | 'home' }
+interface Props { variant?: 'foot' | 'home' | 'hero' }
 const { variant = 'foot' } = Astro.props;
 const badges = [
   { n: 'Google Partner', src: '/img/partnerzy/google-partner.png', w: 540, h: 240 },
@@ -20,5 +20,7 @@ const badges = [
   .pb-foot .pb-logo{height:44px}
   .pb-home{justify-content:center;gap:56px}
   .pb-home .pb-logo{height:72px}
-  @media (max-width:640px){.pb-home{gap:32px}.pb-home .pb-logo{height:56px}}
+  .pb-hero{gap:28px}
+  .pb-hero .pb-logo{height:52px}
+  @media (max-width:640px){.pb-hero{gap:20px}.pb-hero .pb-logo{height:40px}.pb-home{gap:32px}.pb-home .pb-logo{height:56px}}
 </style>

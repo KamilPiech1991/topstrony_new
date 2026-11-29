@@ -919,3 +919,8 @@ body{margin:0}
 .foot-partners + .foot-bot{margin-top:32px}
 .sec-partners{padding:56px 0 64px;background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .sec-partners .eyebrow{margin-bottom:28px}
+
+.hero-proof{margin-top:30px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:20px 44px}
+.hero-rev{text-decoration:none;color:var(--muted);font-size:clamp(17px,2.2vw,22px)}
+.hero-rev-in{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero-rev strong{color:var(--ink);font-weight:600}
