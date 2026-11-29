@@ -78,7 +78,7 @@ const ld = [
         <div class="csx-bar" aria-hidden="true"><i></i><i></i><i></i><em>{c.live.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</em></div>
         <img src={c.shot.src} width={c.shot.w} height={c.shot.h} alt={c.shot.alt} loading="lazy" decoding="async">
       </figure>
-      <p class="csx-links rv"><a href={c.realizacja} class="tlink">Zobacz, jak zaprojektowaliśmy stronę →</a><a href={c.live} class="tlink" target="_blank" rel="noopener nofollow">{c.name} na żywo ↗</a></p>
+      <p class="csx-links rv"><a href={c.realizacja} class="tlink">{c.realizacjaT ?? 'Zobacz, jak zaprojektowaliśmy stronę →'}</a><a href={c.live} class="tlink" target="_blank" rel="noopener nofollow">{c.name} na żywo ↗</a></p>
 
       <div class="csx-col">
         <aside class="csx-comment rv" aria-label="Komentarz agencji">

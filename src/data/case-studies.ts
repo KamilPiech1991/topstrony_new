@@ -10,6 +10,7 @@ export interface CaseStudy {
   metaDesc: string;
   live: string;
   realizacja: string;
+  realizacjaT?: string;
   thumb: string;
   intro: string[];
   quote?: string;
@@ -170,5 +171,57 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     shot: { src: '/img/realizacje/marmostyl/hero.webp', w: 1200, h: 750, alt: 'Strona główna marmostyl.pl' },
     comment: 'W branżach, gdzie klient kupuje oczami, galeria realizacji robi więcej niż najlepszy tekst. Nasza robota to sprawić, żeby ktoś szukający blatu w okolicy w ogóle do niej trafił.',
+  },
+  {
+    slug: 'domexpert24',
+    name: 'DomExpert24',
+    result: 'Wzrost konwersji o 110% w trzy miesiące',
+    tags: ['Google Ads', 'Kampanie w wyszukiwarce', 'Strona docelowa'],
+    metaTitle: 'DomExpert24: +110% konwersji z Google Ads | case study',
+    metaDesc: 'Kampania Google Ads na osuszanie domów i mieszkań dla DomExpert24. Po trzech miesiącach współpracy liczba konwersji wzrosła o 110%.',
+    live: 'https://domexpert24.pl/',
+    realizacja: '/uslugi/google-ads/',
+    realizacjaT: 'Zobacz, jak prowadzimy kampanie Google Ads →',
+    thumb: '/img/realizacja-domexpert24.webp',
+    intro: [
+      'DomExpert24 to firma z Warszawy, która od ponad 10 lat osusza domy i mieszkania. Przyjeżdża po zalaniu, suszy nowe tynki i wylewki, robi pomiary wilgotności i rozlicza szkody z ubezpieczycielami. Działa w Warszawie i na całym Mazowszu.',
+      'To branża, w której klient szuka pomocy tu i teraz. Woda stoi na podłodze, sąsiad z góry nie odbiera telefonu, a w Google czeka kilkanaście firm z prawie identyczną ofertą. Wygrywa ta, która wyświetli się wysoko i odbierze telefon jako pierwsza.',
+      'Dla DomExpert24 była to pierwsza kampania Google Ads w historii firmy. Prowadzimy ją od startu.',
+    ],
+    statsLead: 'Po trzech miesiącach pracy nad kampanią osuszania domów i mieszkań:',
+    stats: [
+      { v: '+110%', l: 'więcej konwersji w trzy miesiące' },
+      { v: '1 h', l: 'dojazd do klienta, na którym oparliśmy reklamy' },
+      { v: '8–20', l: 'reklamy tylko w godzinach, gdy firma odbiera telefon' },
+    ],
+    challenge: [
+      'Konto startowało od zera, z rozsądnym, ale ograniczonym budżetem. Pierwsze tygodnie pokazały, gdzie uciekają pieniądze: większość budżetu zjadało ozonowanie, a do tego część kliknięć szła z zapytań o wynajem sprzętu i ceny, które nie kończyły się telefonem.',
+      'Drugi problem siedział poza samymi reklamami. Wynik jakości wielu ważnych fraz był niski, a Google w 9 na 13 ocenionych słowach wskazywał stronę docelową jako słabszą od konkurencji. Do tego numer telefonu był wpisany w treść reklam, przez co część z nich była ograniczana.',
+      'Cel ustaliliśmy prosto: jak najwięcej telefonów i zapytań o osuszanie po zalaniu, bo to najbardziej pilna i najlepiej płatna usługa.',
+    ],
+    process: [
+      'Zaczęliśmy od cięcia strat. Dodaliśmy ponad 50 wykluczających słów kluczowych: wynajem, sklepy, miasta spoza Mazowsza i zapytania czysto cenowe. Ograniczyliśmy emisję do Warszawy i Mazowsza oraz do godzin, w których firma faktycznie odbiera telefon.',
+      'Potem przebudowaliśmy same reklamy. Telefon trafił do rozszerzenia połączeń, gdzie klient dzwoni jednym kliknięciem z wyników Google. Dodaliśmy linki do podstron, objaśnienia i fragmenty strukturalne, a teksty oparliśmy na tym, co naprawdę przekonuje: dojazd w godzinę, bezpłatne pomiary i rozliczenie szkody z polisy ubezpieczyciela.',
+      'Na koniec przesunęliśmy budżet tam, gdzie były telefony. Ozonowanie wyłączyliśmy całkowicie, a osuszanie po zalaniu dostało osobną kampanię z największym budżetem. Równolegle poprawiamy strony docelowe, bo to one najmocniej ciągnęły w dół wynik jakości.',
+    ],
+    processPts: [
+      'ponad 50 wykluczeń: wynajem, sklepy, regiony spoza zasięgu, frazy cenowe',
+      'kierowanie tylko na Warszawę i Mazowsze',
+      'emisja reklam w godzinach pracy firmy',
+      'rozszerzenie połączeń zamiast numeru w treści reklamy',
+      'linki do podstron, objaśnienia i fragmenty strukturalne',
+      'osobna kampania „Osuszanie po zalaniu” z największym budżetem',
+      'audyt konta co dwa dni i bieżące korekty',
+    ],
+    effects: [
+      'Po trzech miesiącach współpracy kampania osuszania domów i mieszkań przynosi o 110% więcej konwersji niż na starcie. Budżet pracuje teraz na zapytania o osuszanie, a nie na kliknięcia ludzi, którzy szukali ceny ozonowania albo chcieli kupić osuszacz.',
+      'Najwięcej dało nie podnoszenie stawek, tylko sprzątanie: wykluczenia, godziny emisji i przesunięcie budżetu na usługę, po którą ludzie dzwonią od razu.',
+    ],
+    imgs: [
+      { src: '/img/case/domexpert24-1.webp', alt: 'Osuszacz kondensacyjny i wentylator osuszający mieszkanie po zalaniu' },
+      { src: '/img/case/domexpert24-2.webp', alt: 'Technik mierzy wilgotność ściany miernikiem elektronicznym' },
+    ],
+    shot: { src: '/img/realizacje/domexpert24/hero.webp', w: 1200, h: 750, alt: 'Strona główna domexpert24.pl' },
+    comment: 'W usługach awaryjnych reklama ma jedno zadanie: sprawić, żeby zadzwonił telefon. Wszystko, co nie prowadzi do rozmowy, wycinamy z konta.',
   },
 ];
