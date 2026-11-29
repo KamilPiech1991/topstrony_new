@@ -1300,6 +1300,115 @@
   "cat": "Strona www"
  },
  {
+  "slug": "dreamteamagencja",
+  "src": "dreamteamagencja",
+  "label": "Strona www · Agencja aktorska / portfolio aktorów",
+  "title": "Dreamteam Agencja Aktorska",
+  "lead": "Dreamteam to warszawska agencja aktorska reprezentująca aktorów i aktorki do produkcji reklamowych, filmowych i teatralnych. Zaprojektowaliśmy i wdrożyliśmy jej stronę jako portfolio talentów, a dziś prowadzimy ją na bieżąco: dodajemy profile aktorów i aktualności.",
+  "live": "https://www.dreamteamagencja.pl/",
+  "facts": [
+   [
+    "Klient",
+    "Dreamteam Agencja Aktorska"
+   ],
+   [
+    "Branża",
+    "Agencja aktorska / portfolio aktorów"
+   ],
+   [
+    "Lokalizacja",
+    "Warszawa"
+   ],
+   [
+    "Zakres",
+    "Strona internetowa — projekt, wdrożenie i stała opieka"
+   ],
+   [
+    "Technologia",
+    "WordPress, Kadence"
+   ]
+  ],
+  "domain": "dreamteamagencja.pl",
+  "story": [
+   {
+    "n": "01",
+    "h": "O kliencie",
+    "p": [
+     "Dreamteam to agencja aktorska z siedzibą w Warszawie, prowadzona przez dwie wspólniczki. Reprezentuje aktorów i aktorki, których proponuje do produkcji reklamowych, filmowych i teatralnych w całej Polsce."
+    ],
+    "pts": []
+   },
+   {
+    "n": "02",
+    "h": "Wyzwanie",
+    "p": [
+     "Dla agencji aktorskiej strona to przede wszystkim katalog talentów. Producenci i reżyserzy castingu chcą szybko przejrzeć twarze, znaleźć konkretną osobę i wejść w jej profil. Strona musiała więc stawiać na zdjęcia, być czytelna i dać się łatwo uzupełniać o nowych aktorów oraz aktualności."
+    ],
+    "pts": []
+   },
+   {
+    "n": "03",
+    "h": "Rozwiązanie",
+    "p": [
+     "Zaprojektowaliśmy ciemną, elegancką stronę, w której na pierwszym planie są portrety aktorów. Na stronie głównej jest karuzela zdjęć, a osobne działy Aktorzy i Aktorki pokazują siatkę profili. Dział Newsy publikuje wiadomości o rolach i projektach aktorów. Strona ma przełącznik jasnego i ciemnego motywu, a my dodajemy na niej profile kolejnych aktorów."
+    ],
+    "pts": [
+     "karuzela portretów na stronie głównej",
+     "działy Aktorzy i Aktorki z siatką profili",
+     "dział Newsy z aktualnościami o rolach",
+     "przełącznik jasnego i ciemnego motywu",
+     "responsywna wersja mobilna"
+    ]
+   }
+  ],
+  "techH": "Z czego zbudowaliśmy stronę",
+  "tech": [
+   "WordPress",
+   "Kadence",
+   "Kadence Pro"
+  ],
+  "featH": "Co znajdziesz na stronie",
+  "feat": [
+   "portfolio aktorów i aktorek",
+   "profile z galeriami zdjęć",
+   "aktualności o rolach i projektach",
+   "tryb jasny i ciemny",
+   "responsywna wersja mobilna"
+  ],
+  "galleryH": "Jak wygląda strona",
+  "caption": "Wersja mobilna — układ zaprojektowany z myślą o telefonach. Zdjęcia aktorów są na zrzutach rozmyte.",
+  "cta": "Chcesz podobną stronę dla swojej firmy?",
+  "ctaP": "Opowiedz nam o swoim biznesie — przygotujemy propozycję strony dopasowaną do Twoich klientów i celów.",
+  "cover": {
+   "src": "/img/realizacje/dreamteamagencja/hero.webp",
+   "w": 1200,
+   "h": 750,
+   "alt": "Strona główna — dreamteamagencja.pl"
+  },
+  "shots": [
+   {
+    "src": "/img/realizacje/dreamteamagencja/shot-1.webp",
+    "w": 1200,
+    "h": 633,
+    "alt": "dreamteamagencja.pl — lista aktorów (widok na komputerze)"
+   },
+   {
+    "src": "/img/realizacje/dreamteamagencja/shot-2.webp",
+    "w": 1200,
+    "h": 750,
+    "alt": "dreamteamagencja.pl — newsy (widok na komputerze)"
+   }
+  ],
+  "mobile": {
+   "src": "/img/realizacje/dreamteamagencja/mobile.webp",
+   "w": 390,
+   "h": 844,
+   "alt": "dreamteamagencja.pl — widok strony na telefonie"
+  },
+  "thumb": "/img/realizacja-dreamteamagencja.webp",
+  "cat": "Strona www"
+ },
+ {
   "slug": "bogdan-grzeszczyk",
   "src": "bogdan-grzeszczyk",
   "label": "Strona www · Fotografia i filmowanie (biznes, eventy, dron)",
