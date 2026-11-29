@@ -924,3 +924,17 @@ body{margin:0}
 .hero-rev{text-decoration:none;color:var(--muted);font-size:clamp(17px,2.2vw,22px)}
 .hero-rev-in{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
 .hero-rev strong{color:var(--ink);font-weight:600}
+
+/* mobilne menu: burger bez obramowania i większy; rozwinięcie nieco mniejsze, żeby mieściło się bez przewijania */
+.burger{border:0;width:52px;height:52px;background:transparent}
+.burger:hover{border:0;background:var(--acc-soft)}
+.burger svg{width:32px;height:32px}
+.mnav{padding:14px 20px 20px}
+.mnav-top{min-height:48px}
+.mnav-links{margin-top:12px}
+.mnav-links a{font-size:21px;padding:11px 0}
+.mnav-cta{padding-top:16px;gap:9px}
+.mnav-cta .btn{min-height:46px;padding-top:0;padding-bottom:0;font-size:15px}
+.mnav-cta .soc{margin-top:2px !important}
+.mnav-cta .soc a{width:38px;height:38px}
+@media (max-height:700px){.mnav-links a{font-size:19px;padding:8px 0}.mnav-cta{padding-top:12px}}
