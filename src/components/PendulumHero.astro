@@ -68,17 +68,18 @@ const label = states.map((s) => s.t).join(' ');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let W = 0, H = 0, off = 0, L = 0, need = 0, AMP = 0.6, tw = 64;
-    const K = Math.pow((2 * Math.PI) / 3.6, 2);
+    let K = Math.pow((2 * Math.PI) / 3.6, 2);
     const hdr = document.querySelector<HTMLElement>('.hdr');
     const measure = () => {
       if (hdr) stage.style.setProperty('--ph-top', hdr.offsetHeight + 'px');
       W = stage.clientWidth; H = stage.clientHeight; tw = tile.offsetWidth;
       off = 2;
       const narrow = W < 700;
+      K = Math.pow((2 * Math.PI) / (narrow ? 5.4 : 3.6), 2); // telefon: wolniejsze wahnięcie
       L = narrow ? H * 0.55 : Math.min(H * 0.56, W / 2 - tw * 1.25);
       need = Math.atan((W / 2) / (off + H));
       // komputer: 170° łącznie; telefon: węższe wahanie, logo wisi nad hasłem
-      AMP = narrow ? Math.asin(Math.min(0.99, (W / 2 + tw * 0.35) / L)) : 85 * Math.PI / 180;
+      AMP = narrow ? Math.asin(Math.min(0.99, (W / 2 + tw * 1.6) / L)) : 85 * Math.PI / 180;
       if (AMP < need) AMP = need * 1.05;
     };
     measure();
