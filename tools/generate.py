@@ -68,6 +68,7 @@ def gen(name, tpl):
     if name == 'HomeMain':
         code = code.replace("const { v } = Astro.props;", "import PartnerBadges from '../PartnerBadges.astro';\nimport AiConsultant from '../AiConsultant.astro';\nconst { v } = Astro.props;", 1)
         code = code.replace("import AiConsultant from '../AiConsultant.astro';\n", "import AiConsultant from '../AiConsultant.astro';\nimport PendulumHero from '../PendulumHero.astro';\n", 1)
+        code = code.replace('<span><strong>35</strong> projektów stron i sklepów</span>', '<span><strong>36</strong> projektów stron i sklepów</span>', 1)
         code = code.replace('    <div class="hero-strip h-in">', '    <PendulumHero />\n    <div class="hero-strip h-in">', 1)
         code = code.replace('<span class="wm"><span class="wi">robią</span></span> <span class="wm"><span class="wi">projekt</span></span>', '<span class="wm"><span class="wi">robią</span></span> <span class="wm"><span class="wi">twój</span></span> <span class="wm"><span class="wi">projekt</span></span>', 1)
         code = code.replace("  <!-- ============ BANER 3 ============ -->", "  <AiConsultant />\n\n  <!-- ============ BANER 3 ============ -->", 1)
