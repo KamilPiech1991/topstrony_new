@@ -103,8 +103,10 @@ const label = states.map((s) => s.t).join(' ');
       }
     };
 
+    let finishing = false, pendingArm = false;
     const arm = () => {
-      if (armed) return;
+      if (armed || finishing) { pendingArm = true; return; }
+      pendingArm = false;
       armed = true; aMin = aMax = theta;
       const nx = layers[(cur + 1) % layers.length];
       nx.style.clipPath = 'polygon(0 0,0 0,0 0)';
@@ -117,7 +119,7 @@ const label = states.map((s) => s.t).join(' ');
       nx.classList.remove('is-next'); nx.classList.add('is-cur'); nx.style.clipPath = '';
       prev.classList.remove('is-cur');
       stage.style.setProperty('--rope', nx.style.getPropertyValue('--fg'));
-      armed = false;
+      armed = false; finishing = false;
     };
 
     const step = (t: number) => {
@@ -129,13 +131,23 @@ const label = states.map((s) => s.t).join(' ');
         omega *= 1 + ((Et - E) / Et) * 0.6 * dt;
         theta += omega * dt;
         const s = Math.sign(omega);
-        if (s && lastSign && s !== lastSign) { swings++; arm(); }
+        if (s && lastSign && s !== lastSign) {
+          swings++;
+          // wahadło przeszło przez całą planszę: domknij odsłanianie i dopiero wtedy zmień hasło
+          if (armed && !finishing) finishing = true;
+          arm();
+        }
         if (s) lastSign = s;
       }
-      if (armed) {
+      if (armed && finishing) {
+        const k = Math.min(1, dt * 7);
+        aMin += (-Math.PI / 2 - aMin) * k; aMax += (Math.PI / 2 - aMax) * k;
+        if (aMin < -Math.PI / 2 + 0.01 && aMax > Math.PI / 2 - 0.01) commit();
+      } else if (armed) {
         aMin = Math.min(aMin, theta); aMax = Math.max(aMax, theta);
-        if (aMin <= -need && aMax >= need) commit();
+        if (aMin <= -Math.PI / 2 + 0.05 && aMax >= Math.PI / 2 - 0.05) commit();
       }
+      if (!armed && pendingArm) arm();
       show();
       requestAnimationFrame(step);
     };
@@ -161,7 +173,7 @@ const label = states.map((s) => s.t).join(' ');
       omega = omega * 0.6 + ((a - prevA) / d) * 0.4;
       theta = a; prevA = a; prevTime = now;
     });
-    const release = () => { if (!dragging) return; dragging = false; omega = Math.max(-6, Math.min(6, omega)); };
+    const release = () => { if (!dragging) return; dragging = false; if (armed && !finishing) finishing = true; omega = Math.max(-6, Math.min(6, omega)); };
     tile.addEventListener('pointerup', release);
     tile.addEventListener('pointercancel', release);
 
@@ -175,6 +187,7 @@ const label = states.map((s) => s.t).join(' ');
       if (visible && !was) requestAnimationFrame(step);
     });
     show();
+    arm();
     requestAnimationFrame(step);
   };
   document.querySelectorAll<HTMLElement>('[data-ph]').forEach(init);
