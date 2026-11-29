@@ -74,10 +74,9 @@ const label = states.map((s) => s.t).join(' ');
       if (hdr) stage.style.setProperty('--ph-top', hdr.offsetHeight + 'px');
       W = stage.clientWidth; H = stage.clientHeight; tw = tile.offsetWidth;
       off = 2;
-      L = H * 0.56;
+      L = Math.min(H * 0.56, W / 2 - tw * 1.25);
       need = Math.atan((W / 2) / (off + H));
-      AMP = Math.min(Math.max(need * 1.15, 1.05), Math.asin(Math.min(0.99, (W / 2 - tw * 0.55) / L)));
-      if (AMP < need) AMP = need * 1.02;
+      AMP = 85 * Math.PI / 180; // 170° łącznie
     };
     measure();
     stage.style.setProperty('--rope', layers[0].style.getPropertyValue('--fg'));
@@ -145,7 +144,7 @@ const label = states.map((s) => s.t).join(' ');
     const angleAt = (e: PointerEvent) => {
       const r = stage.getBoundingClientRect();
       const a = Math.atan2(e.clientX - r.left - W / 2, e.clientY - r.top + off);
-      return Math.max(-1.25, Math.min(1.25, a));
+      return Math.max(-1.55, Math.min(1.55, a));
     };
     tile.addEventListener('pointerdown', (e) => {
       dragging = true; root.classList.add('is-touched');
