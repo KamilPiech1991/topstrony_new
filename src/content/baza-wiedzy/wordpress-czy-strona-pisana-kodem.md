@@ -9,6 +9,8 @@ imageAlt: "Kod strony internetowej w edytorze"
 order: 2
 ---
 
+**Krótko:** strona pisana kodem, np. w Astro, jest szybsza i bezpieczniejsza, więc lepiej sprawdza się, gdy treści zmieniasz rzadko. WordPress wybierz, gdy często dodajesz wpisy lub produkty i chcesz robić to sam w wygodnym panelu. Page buildery odradzamy, bo spowalniają stronę.
+
 Wybór technologii wpływa na szybkość strony, jej bezpieczeństwo, koszt utrzymania i to, jak łatwo będzie ją później rozwijać. Nie ma jednej najlepszej odpowiedzi. Są trzy realne podejścia i każde sprawdza się w innej sytuacji.
 
 ## Trzy sposoby budowy strony

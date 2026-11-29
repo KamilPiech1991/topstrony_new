@@ -130,7 +130,7 @@ const { v } = Astro.props;
         <svg class="eco-svg" aria-hidden="true"></svg>
         <div class="eco-src">
           {(v.sources ?? []).map((s) => (<Fragment>
-            <div class="card eco-node"><span class="ic brand"><img decoding="async" src={s?.img} alt="" width="26" height="26"></span><div><b>{s?.t}</b><span>{s?.d}</span></div></div>
+            <div class="card eco-node"><span class="ic brand"><img decoding="async" src={s?.img} alt={s?.t} width="26" height="26"></span><div><b>{s?.t}</b><span>{s?.d}</span></div></div>
           </Fragment>))}
         </div>
         <div class="eco-wires" aria-hidden="true"></div>

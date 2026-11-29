@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import home from '../../data/pages/home.json';
 import { articles, kbUrl, fmtDate, isoDate } from '../../data/kb';
-import { crumbs, SITE } from '../../data/site';
+import { crumbs, faqLd, SITE } from '../../data/site';
 import '../../styles/kb.css';
 
 const AUTHOR = { name: 'Kamil Piech', role: 'Założyciel top.strony · strony www, SEO i kampanie reklamowe', img: '/img/kamil-piech-k1cut.webp', linkedin: 'https://www.linkedin.com/in/kamil-piech-674b7912a/' };
@@ -13,21 +13,35 @@ export function getStaticPaths() {
 const { slug } = Astro.props;
 const art = articles.find((a) => a.slug === slug)!;
 const { meta, Content } = art;
-const toc = art.headings.filter((h) => h.depth === 2 || h.depth === 3);
+const toc = [...art.headings.filter((h) => h.depth === 2 || h.depth === 3), ...((art.meta.faq ?? []).length ? [{ depth: 2, slug: 'najczestsze-pytania', text: 'Najczęstsze pytania' }] : [])];
+const faqs = meta.faq ?? [];
 const others = articles.filter((a) => a.slug !== slug).slice(0, 4);
 const url = SITE + kbUrl(slug);
+// Krótsze tytuły i opisy do wyników Google (do 60 / 155 znaków)
+const SEO_TITLE: Record<string, string> = {
+  'ile-kosztuje-strona-internetowa-2026': 'Ile kosztuje strona internetowa w 2026? Ceny i czynniki',
+  'jak-mierzyc-efekty-marketingu-ga4': 'Jak mierzyć efekty marketingu w GA4: praktyczny poradnik',
+  'seo-aeo-geo-co-dziala-w-2026': 'SEO, AEO i GEO w 2026: co naprawdę działa',
+  'profil-firmy-w-google-jak-zoptymalizowac': 'Profil Firmy w Google: jak go zoptymalizować',
+  'szybkosc-strony-core-web-vitals': 'Szybkość strony i Core Web Vitals: jak je poprawić',
+};
+const SEO_DESC: Record<string, string> = {
+  'jak-mierzyc-efekty-marketingu-ga4': 'Jak ustawić w GA4 zdarzenia kluczowe, śledzić telefony i formularze oraz oznaczać kampanie, żeby wiedzieć, co przynosi klientów.',
+  'szybkosc-strony-core-web-vitals': 'Czym są Core Web Vitals (LCP, INP, CLS), jakie wartości Google uznaje za dobre, jak je sprawdzić i co poprawić najpierw.',
+};
 
-const ld = [
+const ld: object[] = [
   crumbs([['Strona główna', '/'], ['Baza wiedzy', '/baza-wiedzy/'], [meta.title, kbUrl(slug)]]),
   { '@context': 'https://schema.org', '@type': 'Article', headline: meta.title, description: meta.description,
-    image: SITE + meta.image, datePublished: isoDate(meta.date), dateModified: isoDate(meta.date),
+    image: SITE + meta.image, datePublished: isoDate(meta.date), dateModified: isoDate(meta.updated ?? meta.date),
     mainEntityOfPage: url, inLanguage: 'pl-PL',
     author: { '@type': 'Person', name: AUTHOR.name, url: SITE + '/o-nas/', jobTitle: 'Założyciel top.strony', sameAs: [AUTHOR.linkedin] },
     publisher: { '@type': 'Organization', name: 'top.strony', logo: { '@type': 'ImageObject', url: SITE + '/img/top-strony-logo-ink.webp' } } },
 ];
+if (faqs.length) ld.push(faqLd(faqs));
 ---
 <Base v={home} page="baza" path={kbUrl(slug)} jsonLd={ld} image={meta.image}
-  title={`${meta.title} | Baza wiedzy top.strony`} description={meta.description}>
+  title={SEO_TITLE[slug] ?? `${meta.title} | Baza wiedzy top.strony`} description={SEO_DESC[slug] ?? meta.description}>
   <main id="main">
     <header class="kb-art-hero">
       <div class="wrap">
@@ -40,6 +54,7 @@ const ld = [
         <p class="kb-info">
           <span class="cat">{meta.category}</span>
           <time datetime={isoDate(meta.date)}>{fmtDate(meta.date)}</time>
+          {meta.updated && isoDate(meta.updated) !== isoDate(meta.date) && <span>Aktualizacja: <time datetime={isoDate(meta.updated)}>{fmtDate(meta.updated)}</time></span>}
           <span>{meta.readingTime} min czytania</span>
           <span>Autor: <a href={AUTHOR.linkedin} target="_blank" rel="noopener author" class="kb-auth-link">{AUTHOR.name}</a></span>
         </p>
@@ -59,7 +74,21 @@ const ld = [
 
         <article>
           <figure class="kb-fig"><img src={meta.image} alt={meta.imageAlt} width="1200" height="675" loading="eager" decoding="async" /></figure>
+          {meta.tldr && meta.tldr.length > 0 && (
+            <div class="kb-tldr">
+              <b>Z tego artykułu dowiesz się:</b>
+              <ul>{meta.tldr.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          )}
           <div class="kb-prose" data-prose><Content /></div>
+          {faqs.length > 0 && (
+            <section class="kb-faq" aria-labelledby="najczestsze-pytania">
+              <h2 id="najczestsze-pytania" class="h">Najczęstsze pytania</h2>
+              {faqs.map((f) => (
+                <details class="kb-faq-item"><summary>{f.q}</summary><p>{f.a}</p></details>
+              ))}
+            </section>
+          )}
           <div class="kb-author card">
             <img src={AUTHOR.img} alt={AUTHOR.name} width="96" height="96" loading="lazy" decoding="async" />
             <div>
@@ -81,7 +110,7 @@ const ld = [
               <div class="kb-side-list kb-side-card card">
                 {others.map((o) => (
                   <a href={kbUrl(o.slug)} class="kb-mini">
-                    <img src={o.meta.image} alt="" width="84" height="64" loading="lazy" decoding="async" />
+                    <img src={o.meta.image} alt={o.meta.title} width="84" height="64" loading="lazy" decoding="async" />
                     <span><b>{o.meta.title}</b><small>{o.meta.category} · {o.meta.readingTime} min</small></span>
                   </a>
                 ))}

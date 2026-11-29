@@ -2,6 +2,7 @@
 export interface KbMeta {
   title: string; description: string; category: string; date: Date | string;
   readingTime: number; image: string; imageAlt: string; order?: number;
+  updated?: Date | string; tldr?: string[]; faq?: { q: string; a: string }[];
 }
 export interface KbArticle {
   slug: string; meta: KbMeta; Content: any; headings: { depth: number; slug: string; text: string }[];

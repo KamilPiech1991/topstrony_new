@@ -85,6 +85,9 @@ const ld = [
   faqLd(faqs),
   crumbs([['Strona główna', '/'], ['Usługi', '/uslugi/'], ['Strony internetowe', '/uslugi/strony-internetowe/'], ['Strony internetowe Warszawa', path]]),
 ];
+// Opinie: każda opinia raz w HTML (bez powtórzeń między stronami lokalnymi); pętlę karuzeli uzupełnia skrypt
+const revSeen = new Set<string>();
+const revRows = (home.reviewRows ?? []).map((r: any) => ({ ...r, items: (r.items ?? []).filter((x: any) => { const k = x.name + x.text; if (revSeen.has(k)) return false; revSeen.add(k); return true; }) }));
 ---
 <Base v={v} page="local-warszawa" path={path} jsonLd={ld} title={title} description={description} image="/img/warszawa/panorama-warszawy-og.jpg">
   <main id="main" class="pz">
@@ -103,7 +106,7 @@ const ld = [
       </div>
       <ul class="pz-stats" data-gs="hero">
         <li><b>5,0 ★</b><span>średnia z 20 opinii w Google</span></li>
-        <li><b>35</b><span>stron i sklepów w portfolio</span></li>
+        <li><b>36</b><span>stron i sklepów w portfolio</span></li>
         <li><b>od 3 500 zł</b><span>netto za stronę internetową</span></li>
         <li><b>1–3 tyg.</b><span>od rozmowy do startu strony</span></li>
       </ul>
@@ -265,7 +268,7 @@ const ld = [
           <a href="https://www.google.com/maps?cid=17658555967614608154" target="_blank" rel="noopener" class="btn btn-g" style="margin-top: auto">Wystaw nam opinię</a>
         </div>
         <div class="rev-rows rv d1">
-          {(home.reviewRows ?? []).map((row) => (<Fragment>
+          {revRows.map((row) => (<Fragment>
             <div class={`rev-track ${row?.cls ?? ''}`}>
               {(row?.items ?? []).map((rv) => (<Fragment>
                 <figure class="card rev-card">
@@ -339,4 +342,23 @@ const ld = [
 <script>
   import { initPiaseczno } from '../../../scripts/piaseczno-motion';
   initPiaseczno();
+</script>
+
+<script>
+  // uzupełnienie pętli opinii klonami (aria-hidden), żeby karuzela działała jak na stronie głównej
+  document.querySelectorAll<HTMLElement>('#opinie .rev-rows').forEach((rows) => {
+    const tracks = [...rows.querySelectorAll<HTMLElement>('.rev-track')];
+    const base = tracks.length ? [...tracks[0].children] as HTMLElement[] : [];
+    if (!base.length) return;
+    tracks.forEach((tr, ti) => {
+      const order = ti === 0 ? base : [...base.slice(2), ...base.slice(0, 2)];
+      const start = tr.children.length;
+      for (let n = start; n < 16; n++) {
+        const c = order[n % order.length].cloneNode(true) as HTMLElement;
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelectorAll('a,button').forEach((a) => a.setAttribute('tabindex', '-1'));
+        tr.appendChild(c);
+      }
+    });
+  });
 </script>

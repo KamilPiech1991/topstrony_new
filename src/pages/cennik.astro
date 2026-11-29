@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import v from '../data/pages/home.json';
+import { crumbs, faqLd, SITE } from '../data/site';
+
+const path = '/cennik/';
+const items = [
+  { k: 'strony', h: 'Strona firmowa', price: 'od 3 500 zł', unit: 'netto, jednorazowo', time: '1–3 tygodnie', href: '/uslugi/strony-internetowe/',
+    p: 'Wizytówka albo serwis z podstronami usług, projekt od zera, wersja na telefon, SEO on-page i pomiar zapytań w GA4.',
+    inc: ['projekt graficzny i makieta', 'Astro lub WordPress', 'formularz, telefon, Mapy Google', 'podstawowe SEO i dane strukturalne'] },
+  { k: 'sklepy', h: 'Sklep internetowy', price: 'od 5 500 zł', unit: 'netto, jednorazowo', time: '3–6 tygodni', href: '/uslugi/sklepy-internetowe/',
+    p: 'Sklep na WooCommerce lub Shopify z płatnościami online, kurierami, kartami produktów i SEO kategorii.',
+    inc: ['koszyk i płatności online', 'integracja z kurierami', 'SEO kategorii i produktów', 'feed do Google Merchant Center'] },
+  { k: 'seo-l', h: 'Pozycjonowanie lokalne', price: 'od 1 200 zł', unit: 'netto miesięcznie', time: 'efekty po 2–3 mies.', href: '/uslugi/pozycjonowanie-seo/',
+    p: 'SEO pod frazy z nazwą miasta, Profil Firmy w Google, opinie i treści. Dla firm, które obsługują klientów z okolicy.',
+    inc: ['audyt i plan fraz', 'Profil Firmy w Google', 'treści i podstrony lokalne', 'raport co miesiąc'] },
+  { k: 'seo-pl', h: 'Pozycjonowanie ogólnopolskie', price: 'od 1 600 zł', unit: 'netto miesięcznie', time: 'efekty po 4–8 mies.', href: '/uslugi/pozycjonowanie-seo/',
+    p: 'SEO, AEO i GEO dla firm, które sprzedają w całej Polsce: technika, treści eksperckie i link building.',
+    inc: ['analiza konkurencji', 'treści i poradniki', 'link building', 'widoczność w odpowiedziach AI'] },
+  { k: 'seo-e', h: 'Pozycjonowanie sklepu', price: 'od 2 000 zł', unit: 'netto miesięcznie', time: 'efekty po 6–12 mies.', href: '/uslugi/pozycjonowanie-seo/',
+    p: 'SEO kategorii, filtrów i kart produktów, porządek w indeksacji i treści, które sprzedają.',
+    inc: ['SEO kategorii i produktów', 'indeksacja i filtry', 'dane strukturalne produktów', 'raport sprzedaży z Google'] },
+  { k: 'ads', h: 'Kampanie Google Ads', price: 'od 1 200 zł', unit: 'netto miesięcznie + budżet', time: 'pierwsze zapytania w kilka dni', href: '/uslugi/google-ads/',
+    p: 'Prowadzenie kampanii w wyszukiwarce, Performance Max i remarketingu. Budżet na kliknięcia płacisz osobno, bezpośrednio do Google.',
+    inc: ['konfiguracja konta i konwersji', 'słowa kluczowe i reklamy', 'optymalizacja co tydzień', 'raport kosztu zapytania'] },
+  { k: 'meta', h: 'Kampanie Meta Ads i social media', price: 'wycena indywidualna', unit: 'zależy od liczby kanałów i treści', time: 'wycena w 24 h', href: '/uslugi/social-media/',
+    p: 'Reklamy na Facebooku i Instagramie oraz prowadzenie profili. Cena zależy od liczby postów, rolek i kanałów, dlatego wyceniamy po krótkiej rozmowie.',
+    inc: ['strategia i plan treści', 'grafiki i rolki', 'kampanie Meta Ads', 'raport co miesiąc'] },
+];
+
+const factors = [
+  ['Liczba podstron i funkcji', 'Wizytówka z jedną stroną kosztuje mniej niż serwis z kilkunastoma podstronami usług, blogiem i podstronami miast.'],
+  ['Treści i zdjęcia', 'Jeśli piszemy teksty od zera albo robimy zdjęcia, cena rośnie. Gotowe materiały od Ciebie ją obniżają.'],
+  ['Integracje', 'Rezerwacje, płatności, hurtownie, systemy ERP czy CRM wymagają dodatkowej pracy programisty.'],
+  ['Konkurencja w branży', 'W SEO i Google Ads o koszcie decyduje też to, ile firm walczy o te same frazy w Twoim mieście.'],
+];
+
+const faqs = [
+  { q: 'Ile kosztuje strona internetowa dla firmy?', a: 'Strona firmowa kosztuje u nas od 3 500 zł netto, a sklep internetowy od 5 500 zł netto. Ostateczna cena zależy od liczby podstron, tego, czy piszemy treści, i od integracji. Wycenę z zakresem i terminem wysyłamy w 24 godziny.' },
+  { q: 'Ile kosztuje pozycjonowanie strony?', a: 'Pozycjonowanie lokalne kosztuje od 1 200 zł netto miesięcznie, ogólnopolskie od 1 600 zł netto, a pozycjonowanie sklepu od 2 000 zł netto miesięcznie. Pierwsze efekty widać zwykle po 2–6 miesiącach, zależnie od konkurencji.' },
+  { q: 'Ile kosztują kampanie Google Ads?', a: 'Prowadzenie kampanii Google Ads kosztuje od 1 200 zł netto miesięcznie. Do tego dochodzi budżet reklamowy, który płacisz bezpośrednio Google, więc widzisz każdą złotówkę na swojej fakturze.' },
+  { q: 'Ile kosztuje reklama na Facebooku i prowadzenie social media?', a: 'Kampanie Meta Ads i prowadzenie profili wyceniamy indywidualnie, bo cena zależy od liczby kanałów, postów, rolek i budżetu reklamowego. Po krótkiej rozmowie przygotowujemy wycenę w 24 godziny.' },
+  { q: 'Czy ceny są netto?', a: 'Tak, wszystkie ceny na tej stronie są cenami netto. Wystawiamy fakturę VAT i podpisujemy umowę z zakresem prac i terminem.' },
+  { q: 'Czy są dodatkowe koszty po starcie strony?', a: 'Domena i hosting to zwykle kilkaset złotych rocznie. Opieka techniczna, czyli aktualizacje, kopie zapasowe i drobne zmiany, jest opcjonalna i wyceniamy ją osobno.' },
+];
+
+const ld = [
+  crumbs([['Strona główna', '/'], ['Cennik', path]]),
+  { '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'Cennik top.strony', url: SITE + path,
+    itemListElement: items.filter((i) => i.price.startsWith('od')).map((i) => ({ '@type': 'Offer', name: i.h, description: i.p, url: SITE + i.href, priceCurrency: 'PLN',
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: Number(i.price.replace(/\D/g, '')), priceCurrency: 'PLN', valueAddedTaxIncluded: false } })) },
+  faqLd(faqs),
+];
+---
+<Base v={v} page="cennik" path={path} jsonLd={ld}
+  title="Cennik stron internetowych, SEO i Google Ads | top.strony"
+  description="Ile kosztuje strona firmowa, sklep, pozycjonowanie i Google Ads? Strona od 3 500 zł netto, sklep od 5 500 zł netto, SEO od 1 200 zł miesięcznie.">
+  <main id="main" class="cn">
+    <section class="sec cn-hero" aria-labelledby="cn-h1">
+      <div class="wrap">
+        <nav class="cn-crumbs" aria-label="Okruszki"><a href="/">Strona główna</a> / <span aria-current="page">Cennik</span></nav>
+        <p class="eyebrow scr">Cennik 2026</p>
+        <h1 id="cn-h1" class="h h2 cn-h1">Cennik stron internetowych, SEO i reklam</h1>
+        <div class="cn-answer">
+          <p><strong>Strona firmowa kosztuje w top.strony od 3 500 zł netto, a sklep internetowy od 5 500 zł netto.</strong> Pozycjonowanie lokalne zaczyna się od 1 200 zł netto miesięcznie, a prowadzenie Google Ads od 1 200 zł netto miesięcznie plus budżet reklamowy. Wszystkie ceny są „od”, netto, z fakturą VAT. Dokładną cenę z zakresem i terminem podajemy w 24 godziny po krótkiej rozmowie.</p>
+        </div>
+        <div class="cn-cta"><a href="/kontakt/" class="btn btn-g">Bezpłatna wycena w 24 h <span aria-hidden="true">→</span></a><a href="tel:+48501784882" class="tlink">albo zadzwoń: 501 784 882</a></div>
+      </div>
+    </section>
+
+    <section class="sec alt" aria-labelledby="cn-list">
+      <div class="wrap">
+        <h2 id="cn-list" class="h h2">Ceny usług</h2>
+        <div class="cn-grid">
+          {items.map((i) => (
+            <article class="card cn-card">
+              <h3 class="h">{i.h}</h3>
+              <p class="cn-price"><b>{i.price}</b><small>{i.unit}</small></p>
+              <p>{i.p}</p>
+              <ul>{i.inc.map((x) => <li>{x}</li>)}</ul>
+              <p class="cn-time">{i.time}</p>
+              <a href={i.href} class="tlink">Szczegóły usługi →</a>
+            </article>
+          ))}
+        </div>
+        <p class="cn-note">Ceny netto, faktura VAT. Kwoty „od” dotyczą najprostszego zakresu, a dokładną wycenę zawsze dostajesz na piśmie przed startem.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="cn-fac">
+      <div class="wrap">
+        <h2 id="cn-fac" class="h h2">Od czego zależy cena?</h2>
+        <div class="cn-fac">{factors.map((f) => (<div class="card"><h3 class="h">{f[0]}</h3><p>{f[1]}</p></div>))}</div>
+        <p class="cn-note">Więcej o tym, z czego składa się koszt strony, piszemy w poradniku <a href="/baza-wiedzy/ile-kosztuje-strona-internetowa-2026/">Ile kosztuje strona internetowa w 2026 roku</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="sec alt" aria-labelledby="cn-faq">
+      <div class="wrap cn-faq-wrap">
+        <h2 id="cn-faq" class="h h2">Pytania o ceny</h2>
+        <div class="sv-faq">
+          {faqs.map((f, i) => (<details class="sv-fq" open={i === 0}><summary><h3 class="h">{f.q}</h3><span class="sv-fq-i" aria-hidden="true"></span></summary><p>{f.a}</p></details>))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+<style>
+  .cn-hero{padding-top:140px}
+  .cn-crumbs{font-size:14px;color:var(--muted);margin-bottom:24px}
+  .cn-crumbs a{color:var(--muted)}
+  .cn-h1{max-width:900px}
+  .cn-answer{max-width:860px;margin-top:24px;padding:24px 28px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:18px;background:var(--surface)}
+  .cn-answer p{margin:0;font-size:17px;line-height:1.7;color:var(--text)}
+  .cn-answer strong{color:var(--ink)}
+  .cn-cta{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:28px}
+  .cn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+  .cn-card{padding:26px;display:flex;flex-direction:column;gap:10px}
+  .cn-card h3{font-size:20px;margin:0;color:var(--ink)}
+  .cn-card p{margin:0;color:var(--text);font-size:15px;line-height:1.6}
+  .cn-price{display:flex;flex-direction:column}
+  .cn-price b{font-family:Poppins,sans-serif;font-size:30px;color:var(--acc-t);line-height:1.15}
+  .cn-price small{font-size:13px;color:var(--muted)}
+  .cn-card ul{list-style:none;padding:0;margin:4px 0;display:grid;gap:6px}
+  .cn-card li{font-size:14px;color:var(--text);padding-left:18px;position:relative}
+  .cn-card li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+  .cn-time{font-size:13px !important;color:var(--muted) !important;margin-top:auto !important}
+  .cn-note{margin-top:24px;color:var(--muted);font-size:14px}
+  .cn-fac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+  .cn-fac .card{padding:24px}
+  .cn-fac h3{font-size:18px;margin:0 0 8px;color:var(--ink)}
+  .cn-fac p{margin:0;color:var(--text);line-height:1.6}
+  .cn-faq-wrap{max-width:900px}
+  @media (max-width:1000px){.cn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.cn-grid,.cn-fac{grid-template-columns:1fr}.cn-hero{padding-top:110px}}
+</style>

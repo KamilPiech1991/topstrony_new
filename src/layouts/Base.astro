@@ -16,7 +16,32 @@ interface Props {
   page?: string;
   noindex?: boolean;
 }
-const { v, title, description, path, image = '/img/og-topstrony.jpg', jsonLd = [], page = 'home', noindex = false } = Astro.props;
+const { v, title: rawTitle, description: rawDescription, path, image = '/img/og-topstrony.jpg', jsonLd = [], page = 'home', noindex = false } = Astro.props;
+// SEO: tytuł do 60 znaków, opis do 155 znaków (Google ucina dłuższe)
+const fitTitle = (s: string) => {
+  s = s.trim();
+  if (s.length <= 60) return s;
+  let x = s;
+  while (x.length > 60 && / \| /.test(x)) x = x.slice(0, x.lastIndexOf(' | ')).trim();
+  if (x.length <= 60) return x;
+  for (const sep of [' – ', ': ', '? ', ' — ', ', ']) {
+    const i = x.lastIndexOf(sep, 60);
+    if (i > 30) return x.slice(0, sep.trim() === '?' ? i + 1 : i).trim();
+  }
+  return x.slice(0, x.lastIndexOf(' ', 60)).replace(/[,–—:;-]+$/, '').trim();
+};
+const fitDesc = (s: string) => {
+  s = s.replace(/\s+/g, ' ').trim();
+  if (s.length <= 155) return s;
+  const parts = s.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [s];
+  let out = '';
+  for (const p of parts) { if ((out + p).trim().length > 155) break; out += p; }
+  out = out.trim();
+  if (out.length >= 70) return out;
+  return s.slice(0, s.lastIndexOf(' ', 152)).replace(/[,–—:;-]+$/, '') + '…';
+};
+const title = fitTitle(rawTitle);
+const description = fitDesc(rawDescription);
 const canonical = new URL(path, SITE).href;
 const ogImage = new URL(image, SITE).href;
 const ld = [business, ...jsonLd];
@@ -43,6 +68,8 @@ const withGads = (cols: any[] | undefined) => {
     const at = out.findIndex((c: any) => c.t === 'Usługi');
     out.splice(at < 0 ? out.length : at + 1, 0, { t: 'Usługi lokalne', links: LOCAL_LINKS.map((l, i) => ({ t: l.label, href: l.href, i: String(i) })) });
   }
+  const firma = out.find((c: any) => c.t === 'Firma' && c.links && !c.links.some((l: any) => l.href === '/cennik/'));
+  if (firma) firma.links = [{ t: 'Cennik', href: '/cennik/' }, ...firma.links].map((l: any, i: number) => ({ ...l, i: String(i) }));
   return out.map((c: any, i: number) => ({ ...c, i: String(i) }));
 };
 const hv = { ...v, navRest: withKb(v.navRest), navLinks: withKb(v.navLinks), footCols: withGads(v.footCols) };

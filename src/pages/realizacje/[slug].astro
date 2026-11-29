@@ -125,7 +125,7 @@ const ld = [
         <div class="cs-rel-grid">
           {related.map((r) => (
             <a class="cs-card rv" href={`/realizacje/${r.slug}/`}>
-              <span class="cs-card-img"><img src={r.thumb} alt="" width="800" height="560" loading="lazy" decoding="async" /></span>
+              <span class="cs-card-img"><img src={r.thumb} alt={`Realizacja: ${r.title}`} width="800" height="560" loading="lazy" decoding="async" /></span>
               <small>{r.cat}</small><b>{r.title}</b>
             </a>
           ))}

@@ -9,6 +9,8 @@ imageAlt: "Laptop z otwartą stroną internetową firmy"
 order: 1
 ---
 
+**Krótko:** strona firmy ma w kilka sekund powiedzieć, co robisz, dla kogo i jak się z Tobą skontaktować. Potrzebuje jasnego nagłówka, osobnych podstron usług, opinii i realizacji, widocznego telefonu, szybkiego ładowania na telefonie i podstaw SEO od pierwszego dnia.
+
 Dobra strona firmowa nie jest wizytówką, którą się ogląda i zamyka. To narzędzie, które w kilka sekund tłumaczy, czym zajmuje się firma, komu pomaga i jak się z nią skontaktować. Poniżej zebraliśmy elementy, które w praktyce robią największą różnicę.
 
 ## Zacznij od jasnej obietnicy

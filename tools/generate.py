@@ -56,10 +56,12 @@ def gen(name, tpl):
         assert a in code
         code = code.replace(a, "<li><a href={s === 'Google Ads' ? '/uslugi/google-ads/' : m?.href} tabindex={m?.tab} data-act=\"mega-close\">{s}</a></li>")
     if name == 'HomeMain':
+        code = code.replace('<img decoding="async" src={s?.img} alt="" width="26"', '<img decoding="async" src={s?.img} alt={s?.t} width="26"')
         a = 'FAQ, dane strukturalne i plik llms.txt.</p>'
         assert a in code
         code = code.replace(a, 'FAQ, dane strukturalne i plik llms.txt. Tak samo przygotowaliśmy strony <a href="/uslugi/strony-internetowe/piaseczno/" class="tlink">strony internetowe Piaseczno</a> i <a href="/uslugi/strony-internetowe/warszawa/" class="tlink">strony internetowe Warszawa</a>.</p>', 1)
     if name == 'Footer':
+        code = code.replace('src="/img/kamil-piech-face2.webp" alt=""', 'src="/img/kamil-piech-face2.webp" alt="Kamil Piech, top.strony"')
         code = code.replace('<a href="#asystent-ai" class="qc-tile t-ai">', '<a href="/kontakt/#asystent-ai" class="qc-tile t-ai">')
         code = code.replace("const { v } = Astro.props;", "import PartnerBadges from '../PartnerBadges.astro';\nconst { v } = Astro.props;", 1)
         code = code.replace('      <div class="foot-bot">', '      <div class="foot-partners"><span class="foot-t" style="margin:0">Jesteśmy partnerem</span><PartnerBadges variant="foot" /></div>\n      <div class="foot-bot">', 1)
@@ -76,6 +78,7 @@ def gen(name, tpl):
         assert n == 1, n
         code = code.replace('https://www.google.com/maps/search/?api=1&amp;query=ul.+Strusia+3C+Piaseczno', 'https://www.google.com/maps/place/Top+Strony+%E2%80%93+Strony+Internetowe+Piaseczno+i+Warszawa/@52.0776014,21.010337,17z/data=!3m1!4b1!4m6!3m5!1s0x47192fe20fe2da93:0xf50fcb17f005e31a!8m2!3d52.0775981!4d21.0129119!16s%2Fg%2F11jmxz18x3?hl=pl')
     if name == 'ServiceMain':
+        code = code.replace('src="/img/kamil-piech-k1cut.webp" alt=""', 'src="/img/kamil-piech-k1cut.webp" alt="Kamil Piech, założyciel top.strony"')
         _s = code.index('  <!-- ============ USŁUGA: PORÓWNANIE ============ -->\n  <section id="sv-porownanie"')
         _h = '  <!-- ============ USŁUGA: PORÓWNANIE ============ -->\n'
         _e = code.index('  </section>\n', _s) + len('  </section>\n')

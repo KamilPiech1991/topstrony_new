@@ -1,7 +1,12 @@
 ---
 // Dwie zapętlone karuzele z realizacjami (pod hero). Rzędy lekko przechylone, jadą w przeciwne strony.
 import all from '../data/realizacje.json';
+interface Props { seed?: string }
+const { seed = '' } = Astro.props;
+let h = 0; for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+const rnd = () => { h = (h * 1103515245 + 12345) >>> 0; return h / 4294967296; };
 const items = (all as any[]).map((x) => ({ t: x.t, l: x.l === 'E-commerce' ? 'Sklep' : x.l === 'Strona www' ? 'Strona' : x.l, img: x.img, href: x.slug ? `/realizacje/${x.slug}/` : '/realizacje/' }));
+if (seed) for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
 const half = Math.ceil(items.length / 2);
 const rows = [items.slice(0, half), items.slice(half)];
 ---
@@ -9,9 +14,9 @@ const rows = [items.slice(0, half), items.slice(half)];
   {rows.map((row, r) => (
     <div class={`wm-row wm-r${r + 1}`}>
       <div class="wm-track">
-        {[0, 1].map((dup) => row.map((x) => (
+        {[0].map((dup) => row.map((x) => (
           <a href={x.href} class="wm-card" tabindex={dup ? -1 : undefined} aria-hidden={dup ? 'true' : undefined}>
-            <img src={x.img} alt={dup ? '' : `Realizacja: ${x.t}`} width="860" height="600" loading="lazy" decoding="async">
+            <img src={x.img} alt={`Realizacja: ${x.t}`} width="860" height="600" loading="lazy" decoding="async">
             <span class="wm-tag"><b>{x.t}</b><small>{x.l}</small></span>
           </a>
         )))}
@@ -27,6 +32,13 @@ const rows = [items.slice(0, half), items.slice(half)];
   </div>
 </section>
 <script>
+  document.querySelectorAll<HTMLElement>('.wm-track').forEach((tr) => {
+    [...tr.children].forEach((n) => {
+      const c = n.cloneNode(true) as HTMLElement;
+      c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1');
+      tr.appendChild(c);
+    });
+  });
   document.querySelectorAll<HTMLElement>('.wm').forEach((wm) => {
     const btn = wm.querySelector<HTMLButtonElement>('[data-wm-pause]');
     btn?.addEventListener('click', () => {
