@@ -59,7 +59,7 @@
     web: {
       text: "Czego dokładnie potrzebujesz?",
       opts: [
-        { id: "card", label: "Prosta strona-wizytówka", icon: "doc", next: "content", price: "strona-wizytówka od 2 400 zł netto", react: "Wizytówka to szybki i niedrogi start w sieci." },
+        { id: "card", label: "Prosta strona-wizytówka", icon: "doc", next: "content", price: "strona-wizytówka od 2 000 zł netto", react: "Wizytówka to szybki i niedrogi start w sieci." },
         { id: "company", label: "Strona firmowa", icon: "laptop", next: "content", price: "strona firmowa od 3 500 zł netto", react: "Strona firmowa powstaje zwykle w 1–3 tygodnie." },
         { id: "landing", label: "Landing page pod kampanię", icon: "target", next: "content", react: "Landing page to szybki start pod reklamy." },
         { id: "shop", label: "Sklep internetowy", icon: "cart", next: "content", price: "sklep internetowy od 5 500 zł netto", react: "Sklep zwykle zajmuje 3–6 tygodni, z płatnościami i kurierami." },

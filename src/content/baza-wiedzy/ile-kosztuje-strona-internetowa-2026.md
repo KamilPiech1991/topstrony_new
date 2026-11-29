@@ -21,7 +21,7 @@ faq:
     a: "Prosta strona firmowa to zwykle 2–3 tygodnie od otrzymania materiałów. Najczęstszym powodem opóźnień są brakujące teksty i zdjęcia, a nie sama praca nad stroną."
 ---
 
-**Krótko:** w top.strony strona firmowa kosztuje od 3 500 zł netto, a sklep internetowy od 5 500 zł netto. Cenę podnoszą głównie liczba podstron, pisanie treści, integracje i własny projekt graficzny zamiast szablonu. Do tego dochodzą domena, hosting i opieka, czyli kilkaset złotych rocznie.
+**Krótko:** w top.strony strona wizytówka kosztuje od 2 000 zł netto, strona firmowa od 3 500 zł netto, a sklep internetowy od 5 500 zł netto. Cenę podnoszą głównie liczba podstron, pisanie treści, integracje i własny projekt graficzny zamiast szablonu. Do tego dochodzą domena, hosting i opieka, czyli kilkaset złotych rocznie.
 
 „Ile kosztuje strona?” to trochę jak „ile kosztuje samochód?”. Odpowiedź uczciwa brzmi: zależy, czego potrzebujesz. **Zamiast podawać jedną kwotę, rozpisałem, z czego składa się cena, żeby łatwiej było porównać oferty.**
 

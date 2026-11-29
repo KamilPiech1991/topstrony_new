@@ -5,8 +5,11 @@ import { crumbs, faqLd, SITE } from '../data/site';
 
 const path = '/cennik/';
 const items = [
+  { k: 'wizytowka', h: 'Strona wizytówka', price: 'od 2 000 zł', unit: 'netto, jednorazowo', time: '2–3 tygodnie', href: '/uslugi/strony-internetowe/',
+    p: 'Jedna strona z ofertą, cennikiem, opiniami i kontaktem. Dobry start dla firmy usługowej, która chce telefonów z okolicy.',
+    inc: ['do 5 sekcji, wersja na telefon', 'formularz i przycisk telefonu', 'połączenie z Profilem Firmy w Google', 'SEO lokalne na start'] },
   { k: 'strony', h: 'Strona firmowa', price: 'od 3 500 zł', unit: 'netto, jednorazowo', time: '1–3 tygodnie', href: '/uslugi/strony-internetowe/',
-    p: 'Wizytówka albo serwis z podstronami usług, projekt od zera, wersja na telefon, SEO on-page i pomiar zapytań w GA4.',
+    p: 'Serwis z podstronami usług i miejscowości, projekt od zera, wersja na telefon, SEO on-page i pomiar zapytań w GA4.',
     inc: ['projekt graficzny i makieta', 'Astro lub WordPress', 'formularz, telefon, Mapy Google', 'podstawowe SEO i dane strukturalne'] },
   { k: 'sklepy', h: 'Sklep internetowy', price: 'od 5 500 zł', unit: 'netto, jednorazowo', time: '3–6 tygodni', href: '/uslugi/sklepy-internetowe/',
     p: 'Sklep na WooCommerce lub Shopify z płatnościami online, kurierami, kartami produktów i SEO kategorii.',
@@ -36,7 +39,7 @@ const factors = [
 ];
 
 const faqs = [
-  { q: 'Ile kosztuje strona internetowa dla firmy?', a: 'Strona firmowa kosztuje u nas od 3 500 zł netto, a sklep internetowy od 5 500 zł netto. Ostateczna cena zależy od liczby podstron, tego, czy piszemy treści, i od integracji. Wycenę z zakresem i terminem wysyłamy w 24 godziny.' },
+  { q: 'Ile kosztuje strona internetowa dla firmy?', a: 'Strona wizytówka kosztuje u nas od 2 000 zł netto, strona firmowa od 3 500 zł netto, a sklep internetowy od 5 500 zł netto. Ostateczna cena zależy od liczby podstron, tego, czy piszemy treści, i od integracji. Wycenę z zakresem i terminem wysyłamy w 24 godziny.' },
   { q: 'Ile kosztuje pozycjonowanie strony?', a: 'Pozycjonowanie lokalne kosztuje od 1 200 zł netto miesięcznie, ogólnopolskie od 1 600 zł netto, a pozycjonowanie sklepu od 2 000 zł netto miesięcznie. Pierwsze efekty widać zwykle po 2–6 miesiącach, zależnie od konkurencji.' },
   { q: 'Ile kosztują kampanie Google Ads?', a: 'Prowadzenie kampanii Google Ads kosztuje od 1 200 zł netto miesięcznie. Do tego dochodzi budżet reklamowy, który płacisz bezpośrednio Google, więc widzisz każdą złotówkę na swojej fakturze.' },
   { q: 'Ile kosztuje reklama na Facebooku i prowadzenie social media?', a: 'Kampanie Meta Ads i prowadzenie profili wyceniamy indywidualnie, bo cena zależy od liczby kanałów, postów, rolek i budżetu reklamowego. Po krótkiej rozmowie przygotowujemy wycenę w 24 godziny.' },
@@ -54,7 +57,7 @@ const ld = [
 ---
 <Base v={v} page="cennik" path={path} jsonLd={ld}
   title="Cennik stron internetowych, SEO i Google Ads | top.strony"
-  description="Ile kosztuje strona firmowa, sklep, pozycjonowanie i Google Ads? Strona od 3 500 zł netto, sklep od 5 500 zł netto, SEO od 1 200 zł miesięcznie.">
+  description="Ile kosztuje strona firmowa, sklep, pozycjonowanie i Google Ads? Wizytówka od 2 000 zł, strona firmowa od 3 500 zł, sklep od 5 500 zł netto.">
   <main id="main" class="cn">
     <section class="sec cn-hero" aria-labelledby="cn-h1">
       <div class="wrap">
@@ -62,7 +65,7 @@ const ld = [
         <p class="eyebrow scr">Cennik 2026</p>
         <h1 id="cn-h1" class="h h2 cn-h1">Cennik stron internetowych, SEO i reklam</h1>
         <div class="cn-answer">
-          <p><strong>Strona firmowa kosztuje w top.strony od 3 500 zł netto, a sklep internetowy od 5 500 zł netto.</strong> Pozycjonowanie lokalne zaczyna się od 1 200 zł netto miesięcznie, a prowadzenie Google Ads od 1 200 zł netto miesięcznie plus budżet reklamowy. Wszystkie ceny są „od”, netto, z fakturą VAT. Dokładną cenę z zakresem i terminem podajemy w 24 godziny po krótkiej rozmowie.</p>
+          <p><strong>Strona wizytówka kosztuje w top.strony od 2 000 zł netto, strona firmowa od 3 500 zł netto, a sklep internetowy od 5 500 zł netto.</strong> Pozycjonowanie lokalne zaczyna się od 1 200 zł netto miesięcznie, a prowadzenie Google Ads od 1 200 zł netto miesięcznie plus budżet reklamowy. Wszystkie ceny są „od”, netto, z fakturą VAT. Dokładną cenę z zakresem i terminem podajemy w 24 godziny po krótkiej rozmowie.</p>
         </div>
         <div class="cn-cta"><a href="/kontakt/" class="btn btn-g">Bezpłatna wycena w 24 h <span aria-hidden="true">→</span></a><a href="tel:+48501784882" class="tlink">albo zadzwoń: 501 784 882</a></div>
       </div>
