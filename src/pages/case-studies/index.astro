@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import home from '../../data/pages/home.json';
+import { CASE_STUDIES } from '../../data/case-studies';
+import { crumbs, SITE } from '../../data/site';
+import '../../styles/case-study.css';
+
+const nav = (l: any) => ({ ...l, cls: l.k === 'case' ? 'is-cur' : '', cur: l.k === 'case' ? 'page' : 'false' });
+const v = { ...home, navRest: home.navRest.map(nav), navLinks: home.navLinks.map(nav) };
+const path = '/case-studies/';
+const ld = [
+  crumbs([['Strona główna', '/'], ['Case studies', path]]),
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Case studies top.strony', url: SITE + path,
+    itemListElement: CASE_STUDIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: `${c.name}: ${c.result}`, url: `${SITE}/case-studies/${c.slug}/` })) },
+];
+---
+<Base v={v} page="case" path={path} jsonLd={ld} title="Case studies: wyniki SEO, stron i kampanii | top.strony"
+  description="Konkretne wyniki naszych klientów: +63% wizyt w klinice Pure Rehab, +290% wizyt w sklepie Sahra Art, 27 zapytań dla Marmostylu. Zobacz, jak do nich doszliśmy.">
+  <main id="main" class="csx">
+    <section class="csx-hero" aria-labelledby="csx-h1">
+      <div class="wrap">
+        <ol class="csx-crumbs" aria-label="Ścieżka nawigacji">
+          <li><a href="/">Strona główna</a></li>
+          <li aria-current="page">Case studies</li>
+        </ol>
+        <h1 id="csx-h1" class="h h-in">Case studies</h1>
+        <p class="csx-sub h-in">Nie piszemy o projektach, tylko o tym, co dały firmie. Każda historia ma liczby, które klient widzi u siebie w statystykach.</p>
+      </div>
+    </section>
+    <section class="csx-more is-list" aria-label="Lista case studies">
+      <div class="wrap">
+        <div class="csx-grid">
+          {CASE_STUDIES.map((o, i) => (
+            <a class="csx-card rv" href={`/case-studies/${o.slug}/`} style={`transition-delay:${i * 0.06}s`}>
+              <span class="csx-card-img"><img src={o.thumb} alt={`Case study: ${o.name}`} width="860" height="600" loading={i < 3 ? 'eager' : 'lazy'} decoding="async"></span>
+              <b>{o.name}</b><span class="csx-card-res">{o.result}</span>
+              <small>{o.tags.join(' · ')}</small>
+            </a>
+          ))}
+        </div>
+        <p class="csx-links rv"><a href="/realizacje/" class="tlink">Wszystkie realizacje stron i sklepów →</a></p>
+      </div>
+    </section>
+    <section class="csx-cta" aria-labelledby="csx-cta-h">
+      <div class="wrap">
+        <div class="csx-cta-box rv">
+          <div><h2 id="csx-cta-h" class="h">Twoja firma może być następna</h2><p>Bezpłatny audyt strony w 48 godzin: szybkość, SEO, Mapy Google i widoczność w AI.</p></div>
+          <a href="/kontakt/" class="btn btn-g" data-magnetic>Zamów bezpłatny audyt</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

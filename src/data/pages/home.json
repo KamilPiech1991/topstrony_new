@@ -826,7 +826,7 @@
  "cases": [
   {
    "name": "Pure Rehab",
-   "href": "#case-pure-rehab",
+   "href": "/case-studies/pure-rehab/",
    "img": "/img/realizacja-pure-rehab.webp",
    "alt": "Strona kliniki fizjoterapii Pure Rehab",
    "tags": [
@@ -854,7 +854,7 @@
   },
   {
    "name": "Sahra Art",
-   "href": "#case-sahra-art",
+   "href": "/case-studies/sahra-art/",
    "img": "/img/realizacja-sahra-art.webp",
    "alt": "Sklep internetowy Sahra Art z dywanami",
    "tags": [
@@ -882,7 +882,7 @@
   },
   {
    "name": "Marmostyl",
-   "href": "#case-marmostyl",
+   "href": "/case-studies/marmostyl/",
    "img": "/img/realizacja-marmostyl.webp",
    "alt": "Strona pracowni kamienia Marmostyl",
    "tags": [

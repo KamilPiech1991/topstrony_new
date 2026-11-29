@@ -46,7 +46,9 @@ const canonical = new URL(path, SITE).href;
 const ogImage = new URL(image, SITE).href;
 const ld = [business, ...jsonLd];
 // pozycja "Baza wiedzy" w menu (przed "Kontakt")
-const withKb = (arr: any[] | undefined) => {
+const fixCase = (arr: any[] | undefined) => arr?.map((l) => (l.k === 'case' || l.t === 'Case studies') ? { ...l, href: '/case-studies/' } : l);
+const withKb = (arr0: any[] | undefined) => {
+  const arr = fixCase(arr0);
   if (!arr || arr.some((l) => l.k === 'baza')) return arr;
   const cur = page === 'baza';
   const item = { t: 'Baza wiedzy', href: '/baza-wiedzy/', k: 'baza', cls: cur ? 'is-cur' : '', cur: cur ? 'page' : 'false' };
@@ -56,7 +58,8 @@ const withKb = (arr: any[] | undefined) => {
   return out.map((l, i) => ({ ...l, i: String(i) }));
 };
 const withGads = (cols: any[] | undefined) => {
-  const out = (cols ?? []).map((c) => {
+  const out = (cols ?? []).map((c0) => {
+  const c = c0.links ? { ...c0, links: fixCase(c0.links) } : c0;
   if (!c.links || c.links.some((l: any) => l.href === '/uslugi/google-ads/')) return c;
   const at = c.links.findIndex((l: any) => l.href === '/uslugi/kampanie-google-meta-ads/');
   if (at < 0) return c;

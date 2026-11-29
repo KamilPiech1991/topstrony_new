@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import home from '../../data/pages/home.json';
+import { CASE_STUDIES, type CaseStudy } from '../../data/case-studies';
+import { crumbs, SITE } from '../../data/site';
+import '../../styles/case-study.css';
+
+export function getStaticPaths() {
+  return CASE_STUDIES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: CaseStudy };
+const nav = (l: any) => ({ ...l, cls: l.k === 'case' ? 'is-cur' : '', cur: l.k === 'case' ? 'page' : 'false' });
+const v = { ...home, navRest: home.navRest.map(nav), navLinks: home.navLinks.map(nav) };
+const url = `/case-studies/${c.slug}/`;
+const others = CASE_STUDIES.filter((x) => x.slug !== c.slug);
+const ld = [
+  crumbs([['Strona główna', '/'], ['Case studies', '/case-studies/'], [c.name, url]]),
+  { '@context': 'https://schema.org', '@type': 'Article', headline: `${c.name}: ${c.result}`, description: c.metaDesc, url: SITE + url,
+    image: SITE + c.imgs[0].src, inLanguage: 'pl-PL', dateModified: '2026-11-29',
+    author: { '@type': 'Person', name: 'Kamil Piech', url: 'https://www.linkedin.com/in/kamil-piech-674b7912a/' },
+    publisher: { '@id': SITE + '/#business' }, about: { '@type': 'Organization', name: c.name, url: c.live } },
+];
+---
+<Base v={v} page="case" path={url} jsonLd={ld} image={c.imgs[0].src} title={c.metaTitle} description={c.metaDesc}>
+  <main id="main" class="csx">
+    <section class="csx-hero" aria-labelledby="csx-h1">
+      <div class="wrap">
+        <ol class="csx-crumbs" aria-label="Ścieżka nawigacji">
+          <li><a href="/">Strona główna</a></li>
+          <li><a href="/case-studies/">Case studies</a></li>
+          <li aria-current="page">{c.name}</li>
+        </ol>
+        <h1 id="csx-h1" class="h h-in">{c.name}</h1>
+        <p class="csx-result h-in">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+          {c.result}
+        </p>
+        <ul class="csx-tags h-in" aria-label="Zakres współpracy">{c.tags.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </section>
+
+    <article class="csx-body">
+      <div class="csx-col">
+        {c.intro.map((p) => <p class="rv">{p}</p>)}
+        {c.quote && <p class="csx-quote rv"><em>{c.quote}</em></p>}
+        <p class="rv">{c.statsLead}</p>
+      </div>
+
+      <ul class="csx-stats" aria-label="Najważniejsze wyniki">
+        {c.stats.map((s, i) => (
+          <li class="rv" style={`transition-delay:${i * 0.08}s`}>
+            <b>{s.v}</b><span>{s.l}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="csx-col">
+        <h2 class="h rv">Wyzwanie i sytuacja wyjściowa</h2>
+        {c.challenge.map((p) => <p class="rv">{p}</p>)}
+      </div>
+
+      <figure class="csx-circle rv"><img src={c.imgs[0].src} alt={c.imgs[0].alt} width="420" height="420" loading="lazy" decoding="async"></figure>
+
+      <div class="csx-col">
+        <h2 class="h rv">Przebieg współpracy</h2>
+        {c.process.map((p) => <p class="rv">{p}</p>)}
+        <ul class="csx-pts rv">{c.processPts.map((p) => <li>{p}</li>)}</ul>
+      </div>
+
+      <figure class="csx-circle rv"><img src={c.imgs[1].src} alt={c.imgs[1].alt} width="420" height="420" loading="lazy" decoding="async"></figure>
+
+      <div class="csx-col">
+        <h2 class="h rv">Efekty</h2>
+        {c.effects.map((p) => <p class="rv">{p}</p>)}
+      </div>
+
+      <figure class="csx-shot rv">
+        <div class="csx-bar" aria-hidden="true"><i></i><i></i><i></i><em>{c.live.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</em></div>
+        <img src={c.shot.src} width={c.shot.w} height={c.shot.h} alt={c.shot.alt} loading="lazy" decoding="async">
+      </figure>
+      <p class="csx-links rv"><a href={c.realizacja} class="tlink">Zobacz, jak zaprojektowaliśmy stronę →</a><a href={c.live} class="tlink" target="_blank" rel="noopener nofollow">{c.name} na żywo ↗</a></p>
+
+      <div class="csx-col">
+        <aside class="csx-comment rv" aria-label="Komentarz agencji">
+          <img src="/img/kamil-piech-face2.webp" alt="Kamil Piech" width="64" height="64" loading="lazy" decoding="async">
+          <div><h2 class="h">Komentarz od nas</h2><p>{c.comment}</p><small>Kamil Piech, założyciel top.strony</small></div>
+        </aside>
+      </div>
+    </article>
+
+    <section class="csx-cta" aria-labelledby="csx-cta-h">
+      <div class="wrap">
+        <div class="csx-cta-box rv">
+          <div><h2 id="csx-cta-h" class="h">Chcesz podobnych wyników?</h2><p>Zacznij od bezpłatnego audytu. W 48 godzin pokażemy, co blokuje Twoją stronę w Google i Mapach.</p></div>
+          <a href="/kontakt/" class="btn btn-g" data-magnetic>Zamów bezpłatny audyt</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="csx-more" aria-labelledby="csx-more-h">
+      <div class="wrap">
+        <h2 id="csx-more-h" class="h rv">Sprawdź inne case studies</h2>
+        <div class="csx-grid">
+          {others.map((o) => (
+            <a class="csx-card rv" href={`/case-studies/${o.slug}/`}>
+              <span class="csx-card-img"><img src={o.thumb} alt={`Case study: ${o.name}`} width="860" height="600" loading="lazy" decoding="async"></span>
+              <b>{o.name}</b><span class="csx-card-res">{o.result}</span>
+              <small>{o.tags.slice(0, 3).join(' · ')}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
