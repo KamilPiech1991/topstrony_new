@@ -1,6 +1,12 @@
 ---
 // Generated from the top.strony design (tools/dc2astro.py). 
 const { v } = Astro.props;
+// tła usług w mega menu (te same grafiki co kafelki na stronie głównej)
+const MEGA_IMG: Record<string, string> = {
+  '/uslugi/strony-internetowe/': '/img/uslugi/strony.webp', '/uslugi/sklepy-internetowe/': '/img/uslugi/sklepy.webp',
+  '/uslugi/pozycjonowanie-seo/': '/img/uslugi/seo.webp', '/uslugi/kampanie-google-meta-ads/': '/img/uslugi/ads.webp',
+  '/uslugi/social-media/': '/img/uslugi/social.webp', '/uslugi/branding/': '/img/uslugi/branding.webp',
+};
 ---
 <!-- ============ 1. HEADER ============ -->
   <header class="hdr">
@@ -41,19 +47,16 @@ const { v } = Astro.props;
         <div class="mega-stage">
           {(v.megaItems ?? []).map((m) => (<Fragment>
             <div class={`mega-pv ${m?.cls ?? ''}`} style={m?.pbg} aria-hidden={m?.hid}>
-              <svg class="mega-pv-art" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width=".35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={m?.icon}></path></svg>
-              <svg class="mega-pv-chart" viewBox="0 0 400 120" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><polyline points="0,104 50,92 100,98 150,72 200,78 250,52 300,58 350,30 400,18"></polyline><polyline points="0,114 60,108 120,100 180,96 240,80 300,76 360,60 400,52" stroke-dasharray="4 6" opacity=".6"></polyline></svg>
+              <img class="mega-pv-bg" src={MEGA_IMG[m?.href] ?? ''} alt="" aria-hidden="true" loading="lazy" decoding="async" width="1344" height="752">
+              <a href={m?.href} class="mega-pv-link" tabindex="-1" aria-hidden="true" data-act="mega-close"></a>
               <span class="mega-pv-n">{m?.n} / 06<i>{m?.m1}</i><i>{m?.m2}</i></span>
               <p class="mega-pv-t">{m?.title}</p>
               <p class="mega-pv-d">{m?.lead}</p>
-              <ul class="mega-sub">
-                {(m?.subs ?? []).map((s) => (<Fragment>
-                  <li><a href={s === 'Google Ads' ? '/uslugi/google-ads/' : (s === 'Meta Ads' || s === 'Lead Ads') ? '/uslugi/meta-ads/' : m?.href} tabindex={m?.tab} data-act="mega-close">{s}</a></li>
-                </Fragment>))}
-              </ul>
               <div class="mega-pv-foot">
-                <a href={m?.href} class="mega-pv-btn" tabindex={m?.tab} data-act="mega-close">Zobacz usługę<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-                <span class="mega-pv-note">Bezpłatna wycena w 24 h</span>
+                <a href={m?.href} class="mega-pv-btn" tabindex={m?.tab} data-act="mega-close">Przejdź do usługi<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                {m?.href === '/uslugi/kampanie-google-meta-ads/'
+                  ? <span class="mega-pv-note">osobno: <a href="/uslugi/google-ads/" tabindex={m?.tab} data-act="mega-close">Google Ads</a> · <a href="/uslugi/meta-ads/" tabindex={m?.tab} data-act="mega-close">Meta Ads</a></span>
+                  : <a href="/kontakt/" class="mega-pv-note" tabindex={m?.tab} data-act="mega-close">Zapytaj o wycenę</a>}
               </div>
             </div>
           </Fragment>))}
