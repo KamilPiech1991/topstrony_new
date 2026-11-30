@@ -1,0 +1,301 @@
+---
+// Pop-up rezerwacji konsultacji. Otwiera go każdy przycisk „Umów (bezpłatną) konsultację” i element z [data-booking].
+// Wolne godziny: GET /api/slots, zapis: POST /api/book (functions-lib/booking.js).
+const TOPICS = ['Strona www', 'Sklep internetowy', 'SEO i Mapy Google', 'Google Ads', 'Meta Ads', 'Social media', 'Logo i branding', 'Jeszcze nie wiem'];
+const chk = 'M5 12l4 4 10-10';
+---
+<dialog class="bk" id="bk" aria-labelledby="bk-h">
+  <div class="bk-box">
+    <aside class="bk-side">
+      <div class="bk-who">
+        <img src="/img/kamil-piech-face2.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+        <div><b>Kamil Piech</b><span>top.strony</span></div>
+      </div>
+      <h2 id="bk-h">Bezpłatna konsultacja</h2>
+      <ul class="bk-facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 minut</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Google Meet albo telefon</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={chk}/></svg>Bez zobowiązań</li>
+      </ul>
+      <p class="bk-note">Opowiesz, czego potrzebujesz, a my wskażemy, od czego zacząć i ile to może kosztować.</p>
+      <div class="bk-pick" data-bk-pick hidden><span>Twój termin</span><b data-bk-pick-d></b><small data-bk-pick-t></small></div>
+    </aside>
+
+    <div class="bk-main">
+      <div class="bk-top">
+        <ol class="bk-steps" aria-label="Etapy rezerwacji"><li data-st="1">1. Termin</li><li data-st="2">2. Twoje dane</li><li data-st="3">3. Gotowe</li></ol>
+        <button type="button" class="bk-x" data-bk-close aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <section class="bk-s1" data-step="1">
+        <div class="bk-cal">
+          <div class="bk-cal-h">
+            <b data-bk-month aria-live="polite"></b>
+            <div><button type="button" data-bk-prev aria-label="Poprzedni miesiąc">‹</button><button type="button" data-bk-next aria-label="Następny miesiąc">›</button></div>
+          </div>
+          <div class="bk-wd" aria-hidden="true"><span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>So</span><span>Nd</span></div>
+          <div class="bk-grid" data-bk-grid role="grid"></div>
+          <p class="bk-legend"><i></i>są wolne godziny · weekendy i święta nieczynne</p>
+        </div>
+        <div class="bk-times">
+          <b data-bk-day>Wybierz dzień</b>
+          <span class="bk-sub">Godziny w czasie polskim · spotkania co godzinę</span>
+          <div class="bk-slots" data-bk-slots></div>
+          <button type="button" class="bk-go" data-bk-to2 disabled>Dalej: Twoje dane →</button>
+        </div>
+      </section>
+
+      <form class="bk-s2" data-step="2" hidden novalidate>
+        <div class="bk-two">
+          <label>Imię i nazwisko *<input name="name" autocomplete="name" required maxlength="80"></label>
+          <label>Firma lub strona www<input name="company" autocomplete="organization" maxlength="120"></label>
+          <label>E-mail * (tu wyślemy potwierdzenie)<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label>Telefon *<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+        </div>
+        <fieldset>
+          <legend>Temat konsultacji * (możesz zaznaczyć kilka)</legend>
+          <div class="bk-chips">{TOPICS.map((t) => (<label class="bk-chip"><input type="checkbox" name="topics" value={t}><span>{t}</span></label>))}</div>
+        </fieldset>
+        <fieldset>
+          <legend>Forma rozmowy</legend>
+          <div class="bk-chips">
+            <label class="bk-chip"><input type="radio" name="form" value="meet" checked><span>Google Meet (wideo)</span></label>
+            <label class="bk-chip"><input type="radio" name="form" value="tel"><span>Zadzwońcie do mnie</span></label>
+          </div>
+        </fieldset>
+        <label>Krótko o projekcie (opcjonalnie)<textarea name="message" rows="2" maxlength="800"></textarea></label>
+        <input class="bk-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="bk-consent"><input type="checkbox" name="consent" required><span>Wyrażam zgodę na kontakt w sprawie konsultacji. Administratorem danych jest Qamitech Kamil Piech, szczegóły w <a href="/polityka-prywatnosci/" target="_blank">polityce prywatności</a>.</span></label>
+        <p class="bk-err" data-bk-err role="alert" hidden></p>
+        <div class="bk-foot">
+          <button type="button" class="bk-back" data-bk-to1>← Zmień termin</button>
+          <button type="submit" class="bk-go bk-send" data-bk-send>Umów konsultację</button>
+        </div>
+      </form>
+
+      <section class="bk-s3" data-step="3" hidden>
+        <div class="bk-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+        <h3 tabindex="-1" data-bk-okh>Konsultacja umówiona</h3>
+        <p data-bk-okp></p>
+        <div class="bk-add">
+          <a data-bk-gcal href="#" target="_blank" rel="noopener" class="bk-gcal">Dodaj do Kalendarza Google</a>
+          <a data-bk-ics href="#" download="konsultacja-topstrony.ics" class="bk-ics">Apple / Outlook (.ics)</a>
+        </div>
+        <p class="bk-small">Musisz zmienić termin? Odpowiedz na maila z potwierdzeniem albo zadzwoń: <a href="tel:+48501784882">501 784 882</a>.</p>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<style is:global>
+.bk [hidden]{display:none!important}
+.bk{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:var(--text);font-family:Inter,sans-serif}
+.bk::backdrop{background:rgba(4,7,5,.72);backdrop-filter:blur(3px)}
+.bk[open]{display:grid;place-items:center}
+.bk-box{width:min(980px,calc(100% - 32px));max-height:calc(100dvh - 32px);display:flex;border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);animation:bkIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes bkIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.bk-side{width:290px;flex:none;padding:30px 26px;background:var(--bg-2);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.bk-who{display:flex;align-items:center;gap:14px}.bk-who img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--acc)}
+.bk-who b{display:block;color:var(--ink)}.bk-who span{font-size:13px;color:var(--muted)}
+.bk h2{font-family:Poppins,sans-serif;font-size:26px;line-height:1.15;margin:4px 0 0;color:var(--ink)}
+.bk-facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}.bk-facts li{display:flex;gap:10px;align-items:center}
+.bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.bk-facts svg{color:var(--acc-t)}
+.bk-note{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+.bk-pick{margin-top:auto;padding:16px;border-radius:16px;background:var(--acc-soft);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.bk-pick span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-t);font-weight:600}.bk-pick b{display:block;margin-top:6px;color:var(--ink)}.bk-pick small{font-size:14px}
+.bk-main{flex:1;min-width:0;padding:26px 30px;display:flex;flex-direction:column;overflow:auto}
+.bk-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bk-steps{list-style:none;margin:0;padding:0;display:flex;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}.bk-steps li{padding:8px 12px;border-radius:999px}
+.bk-steps li.on{background:var(--acc-soft);color:var(--acc-t)}.bk-steps li.done{color:var(--acc-t)}
+.bk-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.bk-s1{display:flex;gap:26px;margin-top:20px}
+.bk-cal{width:320px;flex:none}.bk-cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.bk-cal-h b{font-family:Poppins,sans-serif;font-size:18px;color:var(--ink);text-transform:capitalize}
+.bk-cal-h button{width:40px;height:40px;margin-left:6px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}.bk-cal-h button:disabled{opacity:.3;cursor:default}
+.bk-wd,.bk-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.bk-wd{font-size:12px;color:var(--muted);text-align:center;margin-bottom:6px}
+.bk-d{height:42px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--muted);font:600 14px Inter,sans-serif;opacity:.45}
+.bk-d.av{opacity:1;color:var(--ink);background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 40%,transparent);cursor:pointer}
+.bk-d.av:hover{border-color:var(--acc)}.bk-d.sel{background:var(--acc);color:#0A0E0B;border-color:var(--acc)}
+.bk-legend{margin:12px 0 0;font-size:12.5px;color:var(--muted)}.bk-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:6px}
+.bk-times{flex:1;min-width:0;display:flex;flex-direction:column}.bk-times>b{color:var(--ink)}.bk-times>b::first-letter{text-transform:uppercase}
+.bk-sub{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.bk-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;min-height:120px}
+.bk-slots p{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+.bk-t{height:46px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.bk-t:hover{border-color:var(--acc)}.bk-t.sel{background:var(--acc);border-color:var(--acc);color:#0A0E0B}
+.bk-go{height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.bk-times .bk-go{margin-top:18px}.bk-go:disabled{background:var(--surface-2);color:var(--muted);cursor:default}
+.bk-s2{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.bk-s2 label,.bk-s2 legend{font-size:13px;color:var(--text)}
+.bk-s2>label,.bk-two label{display:flex;flex-direction:column;gap:6px}
+.bk-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bk-s2 input:not([type=checkbox]):not([type=radio]),.bk-s2 textarea{height:46px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink);padding:0 14px;font:15px Inter,sans-serif}
+.bk-s2 textarea{height:auto;padding:12px 14px;resize:vertical}
+.bk-s2 input:focus,.bk-s2 textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.bk-s2 input[aria-invalid=true]{border-color:#E5484D}
+.bk-s2 fieldset{border:0;margin:0;padding:0}.bk-s2 legend{margin-bottom:8px}
+.bk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bk-chip{position:relative;cursor:pointer}.bk-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.bk-chip span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);font-size:14px;color:var(--text)}
+.bk-chip input:checked+span{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-t);font-weight:600}
+.bk-chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.bk-consent{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-size:12.5px!important;line-height:1.5;color:var(--muted)!important}
+.bk-consent input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--acc);flex:none}
+.bk-hp{position:absolute;left:-9999px}
+.bk-err{margin:0;padding:10px 14px;border-radius:12px;background:rgba(229,72,77,.12);color:#F2A0A2;font-size:14px}
+.bk-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bk-back{height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font:15px Inter,sans-serif;cursor:pointer}
+.bk-s3{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:30px 20px}
+.bk-ok{width:76px;height:76px;border-radius:50%;background:var(--acc-soft);border:2px solid var(--acc);display:grid;place-items:center;color:var(--acc-t)}.bk-ok svg{width:36px;height:36px;stroke-width:2.4}
+.bk-s3 h3{font-family:Poppins,sans-serif;font-size:28px;margin:6px 0 0;color:var(--ink)}.bk-s3 p{margin:0;max-width:480px;line-height:1.6}
+.bk-add{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.bk-add a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none}
+.bk .bk-gcal{background:var(--inv);color:var(--inv-ink)}.bk .bk-ics{border:1px solid var(--line-2);color:var(--ink)}
+.bk-small{font-size:13px;color:var(--muted)}
+@media (max-width:760px){
+  .bk[open]{place-items:end stretch}
+  .bk-box{width:100%;max-height:94dvh;border-radius:24px 24px 0 0;flex-direction:column}
+  .bk-side{display:none}
+  .bk-main{padding:18px 18px 22px}
+  .bk-s1{flex-direction:column;gap:18px}.bk-cal{width:auto}
+  .bk-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bk-two{grid-template-columns:1fr}
+  .bk-steps li{padding:6px 8px}
+}
+@media (prefers-reduced-motion:reduce){.bk-box{animation:none}}
+</style>
+
+<script>
+type Slots = { today: string; until: string; days: Record<string, string[]> };
+const dlg = document.getElementById('bk') as HTMLDialogElement | null;
+if (dlg) {
+  const $ = <T extends Element>(s: string) => dlg.querySelector(s) as T;
+  const MONTHS = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+  const MON_G = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+  const WD = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
+  let data: Slots | null = null, loading: Promise<void> | null = null;
+  let ym = '', day = '', time = '';
+  const lab = (ymd: string) => { const d = new Date(ymd + 'T12:00:00Z'); return `${WD[d.getUTCDay()]}, ${d.getUTCDate()} ${MON_G[d.getUTCMonth()]}`; };
+
+  const step = (n: number) => {
+    dlg.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => (el.hidden = el.dataset.step !== String(n)));
+    dlg.querySelectorAll<HTMLElement>('.bk-steps li').forEach((li) => { const k = +li.dataset.st!; li.className = k === n ? 'on' : k < n ? 'done' : ''; li.toggleAttribute('aria-current', k === n); });
+  };
+  const pick = () => {
+    const box = $<HTMLElement>('[data-bk-pick]');
+    box.hidden = !time;
+    if (time) { $('[data-bk-pick-d]').textContent = lab(day); $('[data-bk-pick-t]').textContent = time + ' · czas polski'; }
+    ($('[data-bk-to2]') as HTMLButtonElement).disabled = !time;
+  };
+  const renderSlots = () => {
+    const box = $<HTMLElement>('[data-bk-slots]');
+    $('[data-bk-day]').textContent = day ? lab(day) : 'Wybierz dzień';
+    box.replaceChildren();
+    if (!day) { box.innerHTML = '<p>Dni z wolnymi godzinami są podświetlone w kalendarzu.</p>'; return; }
+    const list = data?.days[day] ?? [];
+    if (!list.length) { box.innerHTML = '<p>Ten dzień jest już zajęty. Wybierz inny.</p>'; return; }
+    list.forEach((t) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'bk-t' + (t === time ? ' sel' : ''); b.textContent = t; b.setAttribute('aria-pressed', String(t === time));
+      b.onclick = () => { time = t; renderSlots(); pick(); };
+      box.append(b);
+    });
+  };
+  const renderCal = () => {
+    if (!data) return;
+    const [y, m] = ym.split('-').map(Number);
+    $('[data-bk-month]').textContent = `${MONTHS[m - 1]} ${y}`;
+    const first = new Date(Date.UTC(y, m - 1, 1)), days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const lead = (first.getUTCDay() + 6) % 7;
+    const grid = $<HTMLElement>('[data-bk-grid]');
+    grid.replaceChildren();
+    for (let i = 0; i < lead; i++) grid.append(document.createElement('span'));
+    for (let d = 1; d <= days; d++) {
+      const ymd = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const free = (data.days[ymd] ?? []).length > 0;
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = String(d);
+      b.className = 'bk-d' + (free ? ' av' : '') + (ymd === day ? ' sel' : '');
+      b.disabled = !free;
+      b.setAttribute('aria-label', lab(ymd) + (free ? '' : ', brak wolnych godzin'));
+      if (ymd === day) b.setAttribute('aria-pressed', 'true');
+      b.onclick = () => { day = ymd; time = ''; renderCal(); renderSlots(); pick(); };
+      grid.append(b);
+    }
+    const t = data.today.slice(0, 7), u = data.until.slice(0, 7);
+    ($('[data-bk-prev]') as HTMLButtonElement).disabled = ym <= t;
+    ($('[data-bk-next]') as HTMLButtonElement).disabled = ym >= u;
+  };
+  const shift = (n: number) => { const [y, m] = ym.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); ym = d.toISOString().slice(0, 7); renderCal(); };
+  const load = () => loading ??= fetch('/api/slots', { headers: { Accept: 'application/json' } })
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((d: Slots) => {
+      data = d;
+      const firstFree = Object.keys(d.days).find((k) => d.days[k].length);
+      ym = (firstFree ?? d.today).slice(0, 7);
+      day = firstFree ?? ''; renderCal(); renderSlots();
+    })
+    .catch(() => { loading = null; $<HTMLElement>('[data-bk-slots]').innerHTML = '<p>Nie udało się pobrać terminów. Zadzwoń: <a href="tel:+48501784882">501 784 882</a> albo spróbuj za chwilę.</p>'; });
+
+  const open = (e?: Event) => {
+    e?.preventDefault();
+    if (!dlg.open) { step(time && !dlg.dataset.done ? 1 : 1); dlg.showModal(); }
+    load();
+  };
+  (window as any).openBooking = open;
+  $('[data-bk-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  $('[data-bk-prev]').addEventListener('click', () => shift(-1));
+  $('[data-bk-next]').addEventListener('click', () => shift(1));
+  $('[data-bk-to2]').addEventListener('click', () => { step(2); ($('input[name=name]') as HTMLInputElement).focus(); });
+  $('[data-bk-to1]').addEventListener('click', () => step(1));
+
+  const form = $<HTMLFormElement>('form.bk-s2');
+  const err = $<HTMLElement>('[data-bk-err]');
+  const fail = (msg: string, el?: HTMLElement | null) => { err.textContent = msg; err.hidden = false; if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); } };
+  form.addEventListener('input', (e) => { (e.target as HTMLElement).removeAttribute('aria-invalid'); err.hidden = true; });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    const f = new FormData(form);
+    const v = (k: string) => String(f.get(k) ?? '').trim();
+    const topics = f.getAll('topics').map(String);
+    if (v('name').length < 2) return fail('Wpisz imię i nazwisko.', form.elements.namedItem('name') as HTMLElement);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) return fail('Sprawdź adres e-mail. Na niego wyślemy potwierdzenie.', form.elements.namedItem('email') as HTMLElement);
+    if (v('phone').replace(/\D/g, '').length < 9) return fail('Wpisz numer telefonu (9 cyfr).', form.elements.namedItem('phone') as HTMLElement);
+    if (!topics.length) return fail('Zaznacz przynajmniej jeden temat konsultacji.');
+    if (!f.get('consent')) return fail('Zaznacz zgodę na kontakt, żebyśmy mogli potwierdzić termin.');
+    const btn = $<HTMLButtonElement>('[data-bk-send]');
+    btn.disabled = true; btn.textContent = 'Rezerwuję…';
+    try {
+      const r = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ date: day, time, name: v('name'), company: v('company'), email: v('email'), phone: v('phone'), topics, form: v('form'), message: v('message'), consent: true, website: v('website') }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 409) { loading = null; data = null; time = ''; await load(); step(1); pick(); return fail('Ktoś właśnie zajął ten termin. Wybierz inną godzinę.'); }
+      if (!r.ok || !d.ok) throw new Error();
+      $('[data-bk-okp]').innerHTML = '';
+      const p = $('[data-bk-okp]');
+      p.append(`${d.when ?? lab(day) + ', ' + time}. `);
+      if (d.meet) { p.append('Link do rozmowy: '); const a = document.createElement('a'); a.href = d.meet; a.textContent = d.meet; a.target = '_blank'; a.rel = 'noopener'; p.append(a, '. '); }
+      p.append(d.emailed ? `Potwierdzenie wysłaliśmy na ${v('email')}.` : 'Kamil potwierdzi termin telefonicznie albo mailem.');
+      ($('[data-bk-gcal]') as HTMLAnchorElement).href = d.gcal;
+      ($('[data-bk-ics]') as HTMLAnchorElement).href = URL.createObjectURL(new Blob([d.ics], { type: 'text/calendar' }));
+      step(3); ($('[data-bk-okh]') as HTMLElement).focus();
+      form.reset(); loading = null; data = null; time = ''; pick();
+      (window as any).dataLayer?.push({ event: 'konsultacja_umowiona' });
+    } catch {
+      fail('Nie udało się zarezerwować. Spróbuj ponownie albo zadzwoń: 501 784 882.');
+    } finally { btn.disabled = false; btn.textContent = 'Umów konsultację'; }
+  });
+
+  // przyciski „Umów konsultację”, „Umów bezpłatną konsultację”, „Bezpłatna konsultacja” i [data-booking]
+  const isTrigger = (a: Element) => a.matches('[data-booking]') || (/kontakt/.test(a.getAttribute('href') ?? '') && /konsultac/i.test(a.textContent ?? ''));
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest('a,button');
+    if (!a || dlg.contains(a) || !isTrigger(a)) return;
+    if ((e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey || (e as MouseEvent).shiftKey) return;
+    open(e);
+  });
+  if (location.hash === '#konsultacja') open();
+}
+</script>

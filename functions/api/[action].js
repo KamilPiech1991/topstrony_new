@@ -5,6 +5,8 @@
 //   RESEND_API_KEY (sekret, opcjonalnie) – e-mail z leadem; bez niego lead idzie przez Netlify Forms (formularz „wycena”)
 //   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (opcjonalnie)
 //   LEAD_TO, LEAD_FROM, MODEL (opcjonalnie)
+import { slots, book } from '../../functions-lib/booking.js';
+
 const ALLOWED = ['https://topstrony.pl', 'https://www.topstrony.pl'];
 const NETLIFY_FORMS = 'https://topstrony-2026.netlify.app/';
 
@@ -128,6 +130,10 @@ export async function onRequestPost({ request, env, params }) {
       const answer = await claude(env, sys, messages, 350);
       return json({ answer }, 200, {});
     }
+    if (action === 'book') {
+      const r = await book(env, body, request);
+      return json(r.data, r.status, {});
+    }
     if (action === 'lead') {
       const digits = String(body.phone || '').replace(/\D/g, '');
       if (digits.length < 9) return json({ error: 'phone' }, 400, {});
@@ -136,6 +142,15 @@ export async function onRequestPost({ request, env, params }) {
       return json({ ok }, ok ? 200 : 502, {});
     }
     return json({ error: 'not found' }, 404, {});
+  } catch (e) {
+    return json({ error: 'upstream' }, 502, {});
+  }
+}
+
+export async function onRequestGet({ env, params }) {
+  if (params.action !== 'slots') return json({ error: 'not found' }, 404, {});
+  try {
+    return json(await slots(env), 200, { 'Cache-Control': 'no-store' });
   } catch (e) {
     return json({ error: 'upstream' }, 502, {});
   }
