@@ -55,7 +55,7 @@ const rows = [items.slice(0, half), items.slice(half)];
   .wm-r2{transform:rotate(1.6deg)}
   .wm-track{display:flex;align-items:flex-start;width:max-content;animation:wm-l 70s linear infinite}
   .wm-r2 .wm-track{animation:wm-r 80s linear infinite}
-  .wm:hover .wm-track,.wm:focus-within .wm-track,.wm.is-paused .wm-track{animation-play-state:paused}
+  .wm.is-paused .wm-track{animation-play-state:paused}
   .wm-card{position:relative;flex:none;margin-right:20px;width:clamp(250px,24vw,360px);aspect-ratio:860/600;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 18px 40px -22px rgba(0,0,0,.55);transition:transform .35s ease}
   .wm-card:hover{transform:translateY(-6px) rotate(-.6deg)}
   .wm-card img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}

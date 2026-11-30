@@ -1,4 +1,5 @@
 ---
+import ClientsGrid from '../components/ClientsGrid.astro';
 import WorkMarquee from '../components/WorkMarquee.astro';
 // Wspólny szablon podstrony lokalnej (wzorzec: Piaseczno / Warszawa). Dane: src/data/local-cities.ts
 import Base from '../layouts/Base.astro';
@@ -171,16 +172,7 @@ revRows.forEach((r: any, ri: number) => { r.items = ri === 0 ? revOrder : [...re
   </section>
   )}
 
-  <section class="pz-logos" aria-labelledby="pz-logos-h">
-    <div class="wrap">
-      <p id="pz-logos-h" class="pz-logos-h">Zaufali nam przedsiębiorcy z Mazowsza i całej Polski</p>
-    </div>
-    <div class="pz-mq">
-      <div class="marquee">
-        {[...logos, ...logos].map((l: any) => (<span class="mlogo" role="img" aria-label={l.name} style={l.mask}></span>))}
-      </div>
-    </div>
-  </section>
+  <ClientsGrid title="Zaufali nam przedsiębiorcy z Mazowsza i całej Polski" />
 
   <section class="sec" aria-labelledby="pz-why">
     <div class="wrap">
