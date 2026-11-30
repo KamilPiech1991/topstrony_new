@@ -64,7 +64,7 @@ const withGads = (cols: any[] | undefined) => {
   const at = c.links.findIndex((l: any) => l.href === '/uslugi/kampanie-google-meta-ads/');
   if (at < 0) return c;
   const links = [...c.links];
-  links.splice(at, 0, { t: 'Kampanie Google Ads', href: '/uslugi/google-ads/' });
+  links.splice(at, 0, { t: 'Kampanie Google Ads', href: '/uslugi/google-ads/' }, { t: 'Kampanie Meta Ads', href: '/uslugi/meta-ads/' });
   return { ...c, links: links.map((l: any, i: number) => ({ ...l, i: String(i) })) };
   });
   if (!out.some((c: any) => c.t === 'Usługi lokalne')) {

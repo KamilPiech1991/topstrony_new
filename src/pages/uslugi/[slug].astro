@@ -5,7 +5,8 @@ import { crumbs, faqLd, SITE } from '../../data/site';
 
 export function getStaticPaths() {
   const files = import.meta.glob('../../data/pages/srv-*.json', { eager: true }) as Record<string, { default: any }>;
-  return Object.values(files).map((m) => ({ params: { slug: m.default.svc.slug }, props: { v: m.default } }));
+  const DEEP = ['sklepy-internetowe', 'pozycjonowanie-seo', 'social-media', 'branding']; // te mają własne, rozbudowane podstrony
+  return Object.values(files).filter((m) => !DEEP.includes(m.default.svc.slug)).map((m) => ({ params: { slug: m.default.svc.slug }, props: { v: m.default } }));
 }
 const { v } = Astro.props;
 const S = v.svc;

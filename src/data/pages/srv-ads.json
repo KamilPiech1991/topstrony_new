@@ -538,11 +538,11 @@
    "i": "1"
   },
   {
-   "t": "Strony internetowe",
-   "d": "Projektujemy i kodujemy strony firmowe, które wyglądają dobrze, ale przede wszystkim ładują się w ułamku sekundy, są gotowe pod Google i prowadzą klienta do telefonu.",
-   "href": "/uslugi/strony-internetowe/",
-   "bg": "background: linear-gradient(155deg, #3B7A2A 0%, #23461C 55%, #18301A 100%)",
-   "icon": "M3 5h18v12H3zM8 21h8M12 17v4M3 9h18",
+   "t": "Kampanie Meta Ads",
+   "d": "Osobna strona o reklamach na Facebooku i Instagramie: 6 celów kampanii, formaty reklam, cennik i FAQ.",
+   "href": "/uslugi/meta-ads/",
+   "bg": "background: linear-gradient(155deg, #2D5F78 0%, #1C3C4C 55%, #142A36 100%)",
+   "icon": "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z",
    "i": "2"
   }
  ],

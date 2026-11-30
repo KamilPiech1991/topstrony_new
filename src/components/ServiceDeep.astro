@@ -1,0 +1,288 @@
+---
+// Rozbudowana podstrona usługi (wzór: /uslugi/google-ads/). Treść w src/data/deep/*.ts
+import Base from '../layouts/Base.astro';
+import { crumbs, faqLd, SITE } from '../data/site';
+import '../styles/gads.css';
+import '../styles/sdeep.css';
+
+const { d } = Astro.props as { d: any };
+const v = d.v;
+const path = d.path;
+const AUTHOR = { name: 'Kamil Piech', linkedin: 'https://www.linkedin.com/in/kamil-piech-674b7912a/' };
+const crumbList: [string, string][] = [['Strona główna', '/'], ['Usługi', '/uslugi/'], ...(d.parent ? [d.parent] : []), [d.short, path]];
+const offers = (d.pricing?.plans ?? []).filter((p: any) => p.amount).map((p: any) => ({
+  '@type': 'Offer', name: p.t, url: SITE + path + '#cennik', priceCurrency: 'PLN',
+  priceSpecification: { '@type': 'UnitPriceSpecification', price: p.amount, priceCurrency: 'PLN', valueAddedTaxIncluded: false,
+    ...(p.monthly ? { unitText: 'miesiąc', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } } : {}), description: 'Cena od, netto' },
+}));
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: d.short, serviceType: d.serviceType, description: d.description,
+    url: SITE + path, provider: { '@id': SITE + '/#business' }, image: SITE + d.fig1.src,
+    areaServed: [{ '@type': 'City', name: 'Piaseczno' }, { '@type': 'City', name: 'Warszawa' }, { '@type': 'Country', name: 'Polska' }],
+    ...(offers.length ? { offers } : {}),
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: d.cards.h2, itemListElement: d.cards.items.map((a: any) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: a.t, description: a.d } })) } },
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: d.title, url: SITE + path, inLanguage: 'pl-PL', dateModified: d.updated,
+    about: { '@type': 'Thing', name: d.serviceType }, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.ga-answer p'] },
+    author: { '@type': 'Person', name: AUTHOR.name, url: SITE + '/o-nas/', sameAs: [AUTHOR.linkedin] }, primaryImageOfPage: SITE + d.fig1.src },
+  faqLd(d.faqs),
+  crumbs(crumbList),
+];
+const chk = 'M20 6L9 17l-5-5';
+---
+<Base v={v} page={'srv-' + d.slug} path={path} jsonLd={ld} title={d.title} description={d.description} image={d.fig1.src}>
+  <main id="main" class={`sd sd-${d.slug}`} style={`--sd-bg:${d.bg};--sd-ic:${d.ic}`}>
+  <section class="sv-hero2 ga-hero" aria-labelledby="sv-h1">
+    <div class="wrap">
+      <nav class="sv-crumbs h-in" aria-label="Okruszki">
+        <ol>{crumbList.map((c, i) => i < crumbList.length - 1 ? (<li><a href={c[1]}>{c[0]}</a></li>) : (<li aria-current="page">{c[0]}</li>))}</ol>
+      </nav>
+      <h1 id="sv-h1" class="sv-disp">
+        <span class="sv-l l1"><span class="sv-lt">{d.h1[0]}</span></span>
+        <span class="sv-l l2"><span class="sv-lt">{d.h1[1]}</span></span>
+        <span class="sv-l l3"><span class="sv-lt">{d.h1[2]}</span><i class="sv-ic c3" style={`background:${d.ic}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={d.icon}></path></svg></i></span>
+      </h1>
+      <div class="sv-hero2-foot">
+        <div class="sv-hero2-tx">
+          <p class="sv-kicker">{d.kicker}</p>
+          <p class="sv-hero2-lead">{d.heroLead}</p>
+        </div>
+        <div class="sv-hero2-cta">
+          <a data-magnetic href="/kontakt/" class="btn sv-btn-dark">{d.heroCta} <span aria-hidden="true">→</span></a>
+          <a href="tel:+48501784882" class="sv-hero2-tel">albo zadzwoń: 501 784 882</a>
+        </div>
+      </div>
+      <nav class="sv-toc" aria-label="Na tej stronie">
+        <span>Na tej stronie:</span>
+        {d.toc.map((t: string[]) => (<a href={`#${t[0]}`}>{t[1]}</a>))}
+      </nav>
+    </div>
+  </section>
+
+  <section id="czym-jest" class="sec alt deco-bars deco-l" aria-labelledby="sd-def-h">
+    <div class="wrap">
+      <div class="ga-answer rv">
+        <p class="ga-answer-k">W skrócie</p>
+        <p set:html={d.answer}></p>
+        <ul class="ga-facts">{d.facts.map((f: string[]) => (<li><b>{f[0]}</b><span>{f[1]}</span></li>))}</ul>
+      </div>
+      <div class="sv-def ga-def">
+        <div class="rv">
+          <p class="eyebrow scr">{d.def.eyebrow}</p>
+          <h2 id="sd-def-h" class="h h2 split">{d.def.h2}</h2>
+          {d.def.paras.map((p: string) => (<p class="lead" set:html={p}></p>))}
+        </div>
+        <div class="card sv-for rv d2">
+          <h3 class="h sv-h3">{d.def.forT}</h3>
+          <ul>{d.def.for.map((w: string) => (<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={chk}></path></svg>{w}</li>))}</ul>
+        </div>
+      </div>
+      <figure class="ga-fig rv">
+        <img decoding="async" src={d.fig1.src} alt={d.fig1.alt} width="1344" height="752" loading="lazy">
+        <figcaption>{d.fig1.cap}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id={d.cards.id} class="sec deco-rings" aria-labelledby="sd-cards-h">
+    <div class="wrap">
+      <p class="eyebrow scr">{d.cards.eyebrow}</p>
+      <h2 id="sd-cards-h" class="h h2 split">{d.cards.h2}</h2>
+      <p class="lead ga-narrow">{d.cards.lead}</p>
+      <div class="ga-types">
+        {d.cards.items.map((t: any, i: number) => (
+          <article class="ga-type rv" style={`transition-delay:${(i % 4) * 0.06}s`}>
+            <div class="ga-type-top">
+              <span class="ga-type-ic sd-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={t.icon}></path></svg></span>
+              {t.tag && <span class="ga-stage">{t.tag}</span>}
+            </div>
+            <h3 class="h">{t.t}</h3>
+            <p>{t.d}</p>
+            {t.who && <p class="ga-who"><b>Dla kogo:</b> {t.who}</p>}
+          </article>
+        ))}
+      </div>
+      {d.cards.note && <p class="ga-note rv" set:html={d.cards.note}></p>}
+    </div>
+  </section>
+
+  {d.detail && (
+  <section id={d.detail.id} class="sec alt deco-bars deco-l" aria-labelledby="sd-det-h">
+    <div class="wrap">
+      <p class="eyebrow scr">{d.detail.eyebrow}</p>
+      <h2 id="sd-det-h" class="h h2 split">{d.detail.h2}</h2>
+      <p class="lead ga-narrow">{d.detail.lead}</p>
+      <div class="ga-ads">
+        {d.detail.items.map((a: any, i: number) => (
+          <article id={a.id} class={`ga-ad rv ${i % 2 ? 'is-rev' : ''}`} aria-labelledby={`${a.id}-h`}>
+            <div class="ga-ad-tx">
+              <span class="ga-ad-n">{String(i + 1).padStart(2, '0')}</span>
+              <h3 id={`${a.id}-h`} class="h">{a.t}</h3>
+              <p class="ga-ad-lead">{a.lead}</p>
+              <dl class="ga-ad-dl">{a.rows.map((r: string[]) => (<div><dt>{r[0]}</dt><dd>{r[1]}</dd></div>))}</dl>
+            </div>
+            <div class="ga-ad-vis">
+              {a.img ? (
+                <figure class="ga-fig"><img decoding="async" src={a.img.src} alt={a.img.alt} width="1344" height="752" loading="lazy"><figcaption>{a.img.cap}</figcaption></figure>
+              ) : (
+                <div class="sd-mock" role="img" aria-label={`Uproszczony schemat: ${a.t}`}>
+                  <b class="sd-mock-t">{a.mock.t}</b>
+                  <ol>{a.mock.items.map((m: string) => (<li>{m}</li>))}</ol>
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  )}
+
+  <section id={d.diagram.id} class="sec deco-wave" aria-labelledby="sd-dia-h">
+    <div class="wrap ga-split">
+      <div class="rv">
+        <p class="eyebrow scr">{d.diagram.eyebrow}</p>
+        <h2 id="sd-dia-h" class="h h2 split">{d.diagram.h2}</h2>
+        {d.diagram.paras.map((p: string) => (<p class="lead" set:html={p}></p>))}
+      </div>
+      <figure class="ga-funnel sd-funnel rv d2" aria-labelledby="sd-dia-cap">
+        <ol>{d.diagram.items.map((it: string[], i: number) => (<li class={i === (d.diagram.hl ?? -1) ? 'is-hl' : ''} style={`--w:${100 - i * (42 / Math.max(1, d.diagram.items.length - 1))}%`}><b>{it[0]}</b><span>{it[1]}</span></li>))}</ol>
+        {d.diagram.axis && <div class="ga-fun-axis" aria-hidden="true"><span>{d.diagram.axis[0]}</span><span>{d.diagram.axis[1]}</span></div>}
+        <figcaption id="sd-dia-cap">{d.diagram.cap}</figcaption>
+      </figure>
+    </div>
+    {d.fit && (
+    <div class="wrap">
+      <h3 class="h ga-h3 rv">{d.fit.h3}</h3>
+      <div class="sv-cmp-wrap rv">
+        <table class="sv-cmp ga-fit">
+          <thead><tr>{d.fit.cols.map((c: string, i: number) => (<th scope="col" class={i === 1 ? 'is-us' : ''}>{c}</th>))}</tr></thead>
+          <tbody>{d.fit.rows.map((r: string[]) => (<tr><th scope="row">{r[0]}</th><td class="is-us">{r[1]}</td><td>{r[2]}</td></tr>))}</tbody>
+        </table>
+      </div>
+    </div>
+    )}
+  </section>
+
+  <section id="cennik" class="sec alt deco-bars" aria-labelledby="sd-price-h">
+    <div class="wrap">
+      <p class="eyebrow scr">Cennik</p>
+      <h2 id="sd-price-h" class="h h2 split">{d.pricing.h2}</h2>
+      <p class="lead ga-narrow">{d.pricing.lead}</p>
+      <div class="sd-plans">
+        {d.pricing.plans.map((p: any, i: number) => (
+          <article class={`sd-plan card rv ${p.hl ? 'is-hl' : ''}`} style={`transition-delay:${i * 0.06}s`}>
+            {p.hl && <span class="sd-plan-badge">{p.hl}</span>}
+            <h3 class="h">{p.t}</h3>
+            <p class={`sd-plan-p ${p.amount ? '' : 'is-txt'}`}>{p.price}<small>{p.unit}</small></p>
+            <p class="sd-plan-d">{p.d}</p>
+            <ul>{p.items.map((it: string) => (<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={chk}></path></svg>{it}</li>))}</ul>
+            <a href="/kontakt/" class={`btn ${p.hl ? 'btn-g' : 'btn-o'} sd-plan-btn`}>{p.btn ?? 'Zapytaj o wycenę'}</a>
+          </article>
+        ))}
+      </div>
+      <p class="ga-note rv" set:html={d.pricing.note}></p>
+    </div>
+  </section>
+
+  <section id="zakres" class="sec deco-rings" aria-labelledby="sd-scope-h">
+    <div class="wrap">
+      <p class="eyebrow scr">Zakres</p>
+      <h2 id="sd-scope-h" class="h h2 split">{d.scope.h2}</h2>
+      <div class="sv-scope">
+        {d.scope.items.map((s: string[], i: number) => (
+          <article class="sv-sc rv" style={`transition-delay:${(i % 4) * 0.06}s`}>
+            <span class="sv-sc-ic ga-num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h">{s[0]}</h3>
+            <p>{s[1]}</p>
+          </article>
+        ))}
+      </div>
+      {d.figs?.length > 0 && <div class="ga-duo">
+        {d.figs.map((f: any, i: number) => (
+          <figure class={`ga-fig rv ${i ? 'd1' : ''}`}>
+            <img decoding="async" src={f.src} alt={f.alt} width="1344" height="752" loading="lazy">
+            <figcaption>{f.cap}</figcaption>
+          </figure>
+        ))}
+      </div>}
+    </div>
+  </section>
+
+  <section id="proces" class="sec alt deco-wave" aria-labelledby="sd-proc-h">
+    <div class="wrap">
+      <p class="eyebrow scr">Jak pracujemy</p>
+      <h2 id="sd-proc-h" class="h h2 split">{d.stepsH2}</h2>
+      <ol class="sv-steps">
+        {d.steps.map((s: string[], i: number) => (<li class="rv"><span class="sv-st-n">{String(i + 1).padStart(2, '0')}</span><span class="sv-st-w">{s[0]}</span><h3 class="h">{s[1]}</h3><p>{s[2]}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="porownanie" class="sec deco-rings deco-l" aria-labelledby="sd-cmp-h">
+    <div class="wrap">
+      <p class="eyebrow scr">Porównanie</p>
+      <h2 id="sd-cmp-h" class="h h2 split">{d.cmp.h2}</h2>
+      <div class="sv-cmp-wrap rv">
+        <table class="sv-cmp">
+          <thead><tr><th scope="col"></th><th scope="col" class="is-us">{d.cmp.cols[0]}</th><th scope="col">{d.cmp.cols[1]}</th></tr></thead>
+          <tbody>{d.cmp.rows.map((r: string[]) => (<tr><th scope="row">{r[0]}</th><td class="is-us">{r[1]}</td><td>{r[2]}</td></tr>))}</tbody>
+        </table>
+      </div>
+      <p class="ga-note rv" set:html={d.cmp.note}></p>
+    </div>
+  </section>
+
+  <section id="faq" class="sec alt deco-bars deco-l" aria-labelledby="sd-faq-h">
+    <div class="wrap faq">
+      <div class="faq-aside rv">
+        <p class="eyebrow scr">FAQ</p>
+        <h2 id="sd-faq-h" class="h h2 split">{d.faqH2}</h2>
+        <p class="lead">Odpowiedzi na pytania, które słyszymy przed rozpoczęciem współpracy.</p>
+        <div class="card faq-help ga-author">
+          <img decoding="async" src="/img/kamil-piech-face2.webp" alt="Kamil Piech" width="72" height="72" loading="lazy">
+          <div><b class="ink" style="display:block">Kamil Piech, top.strony</b><span class="ga-author-s">Opracowanie strony · aktualizacja: listopad 2026</span><a href={AUTHOR.linkedin} class="tlink" rel="noopener" target="_blank">Profil na LinkedIn</a></div>
+        </div>
+      </div>
+      <div class="sv-faq rv d1">
+        {d.faqs.map((f: any, i: number) => (<details class="sv-fq" open={i === 0}><summary><h3 class="h">{f.q}</h3><span class="sv-fq-i" aria-hidden="true"></span></summary><p>{f.a}</p></details>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec deco-rings" aria-labelledby="sd-rel-h">
+    <div class="wrap">
+      <p class="eyebrow scr">Najlepiej działa w duecie</p>
+      <h2 id="sd-rel-h" class="h h2 split">Powiązane usługi i poradniki</h2>
+      <div class="sv-rel">
+        {d.related.map((r: string[]) => (
+          <a href={r[2]} class="sv-rl rv">
+            <span class="sv-rl-ic sd-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={r[3]}></path></svg></span>
+            <h3 class="h">{r[0]}</h3><p>{r[1]}</p><span class="sv-rl-go" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+      <div class="sd-kb rv">
+        <h3 class="h">Przeczytaj w bazie wiedzy</h3>
+        <ul>{d.kb.map((k: string[]) => (<li><a href={`/baza-wiedzy/${k[0]}/`}>{k[1]}</a></li>))}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-sec" aria-labelledby="sd-cta">
+    <div class="wrap">
+      <div class="cta cta-keep rv">
+        <div class="cta-txt">
+          <span class="cta-k">{d.cta.k}</span>
+          <h2 id="sd-cta" class="cta-h">{d.cta.h}</h2>
+          <p class="cta-p">{d.cta.p}</p>
+          <div class="cta-row">
+            <a data-magnetic href="/kontakt/" class="btn btn-w">{d.cta.btn}</a>
+            <a href="tel:+48501784882" class="cta-tel">albo zadzwoń: 501 784 882 →</a>
+          </div>
+        </div>
+        <div class="cta-img"><img decoding="async" src="/img/konsultantka-sluchawki.webp" alt="Doradczyni top.strony" width="714" height="1000" loading="lazy"><div class="cta-badge" aria-hidden="true"><i></i><span><b>{d.cta.badge[0]}</b>{d.cta.badge[1]}</span></div></div>
+      </div>
+    </div>
+  </section>
+  </main>
+</Base>

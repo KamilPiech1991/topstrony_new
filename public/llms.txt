@@ -4,8 +4,8 @@
 
 ## Usługi
 - [Strony internetowe](https://topstrony.pl/uslugi/strony-internetowe/): strony firmowe i landing page w Astro lub WordPressie, gotowe pod Google.
-- [Sklepy internetowe](https://topstrony.pl/uslugi/sklepy-internetowe/): WooCommerce i Shopify z płatnościami, kurierami i Merchant Center.
-- [Pozycjonowanie SEO, AEO i GEO](https://topstrony.pl/uslugi/pozycjonowanie-seo/): Google, Mapy Google i odpowiedzi ChatGPT, Gemini, AI Overviews.
+- [Sklepy internetowe](https://topstrony.pl/uslugi/sklepy-internetowe/): WooCommerce i Shopify z płatnościami, kurierami, SEO i pomiarem w GA4; sklep od 5 500 zł netto, wdrożenie zwykle 4–8 tygodni.
+- [Pozycjonowanie SEO, AEO i GEO](https://topstrony.pl/uslugi/pozycjonowanie-seo/): Google, Mapy Google i odpowiedzi ChatGPT, Gemini, AI Overviews; SEO lokalne od 1 200 zł, ogólnopolskie od 1 600 zł, sklepu od 2 000 zł netto/mies.
 - [Strony internetowe Piaseczno](https://topstrony.pl/uslugi/strony-internetowe/piaseczno/): tworzenie stron internetowych w Piasecznie; biuro ul. Strusia 3C lok. 31, 05-500 Piaseczno, pon.–pt. 9–20; strona internetowa wizytówka od 2 000 zł, strona firmowa od 3 500 zł netto; wizytówka 2–3 tygodnie, serwis firmowy 1–2 tygodnie; SEO lokalne i Profil Firmy w Google w cenie.
 - [Strony internetowe Warszawa](https://topstrony.pl/uslugi/strony-internetowe/warszawa/): tworzenie stron internetowych dla firm z Warszawy; spotkania u klienta we wszystkich dzielnicach, biuro w Piasecznie (ul. Strusia 3C lok. 31) ok. 20 min od Mokotowa i Ursynowa; strona internetowa wizytówka od 2 000 zł, strona firmowa od 3 500 zł netto; wizytówka 2–3 tygodnie, serwis firmowy 1–2 tygodnie; SEO lokalne pod frazy z dzielnicą i Profil Firmy w Google w cenie.
 - [Strony internetowe Legionowo](https://topstrony.pl/uslugi/strony-internetowe/legionowo/): strony internetowe dla firm z Legionowa i powiatu legionowskiego; praca zdalna lub u klienta, biuro w Piasecznie; wizytówka od 2 000 zł, strona firmowa od 3 500 zł netto; SEO lokalne i Profil Firmy w Google w cenie.
@@ -16,9 +16,10 @@
 - [Strony internetowe Grójec](https://topstrony.pl/uslugi/strony-internetowe/grojec/): strony internetowe dla firm z Grójca i powiatu grójeckiego; praca zdalna lub u klienta; wizytówka od 2 000 zł, strona firmowa od 3 500 zł netto; SEO lokalne w cenie.
 - [Strony internetowe Mińsk Mazowiecki](https://topstrony.pl/uslugi/strony-internetowe/minsk-mazowiecki/): strony internetowe dla firm z Mińska Mazowieckiego i powiatu mińskiego; praca zdalna lub u klienta; wizytówka od 2 000 zł, strona firmowa od 3 500 zł netto; SEO lokalne w cenie.
 - [Kampanie Google Ads](https://topstrony.pl/uslugi/google-ads/): prowadzenie kampanii Search, Performance Max, Zakupy Google, Mapy, YouTube, Demand Gen i remarketing; bezpłatny audyt konta, pomiar w GA4, raport co miesiąc.
+- [Kampanie Meta Ads](https://topstrony.pl/uslugi/meta-ads/): reklamy na Facebooku i Instagramie (leady, sprzedaż, katalog produktów, Reels), piksel i Conversions API; obsługa od 1 200 zł netto/mies. + budżet reklamowy.
 - [Kampanie Google Ads i Meta Ads](https://topstrony.pl/uslugi/kampanie-google-meta-ads/): Search, Performance Max, YouTube, Facebook i Instagram z pomiarem w GA4.
-- [Social media](https://topstrony.pl/uslugi/social-media/): strategia, kalendarz treści, grafiki, karuzele i rolki na FB, IG i TikToku.
-- [Branding](https://topstrony.pl/uslugi/branding/): logo, kolory, typografia, księga znaku i szablony.
+- [Social media](https://topstrony.pl/uslugi/social-media/): prowadzenie profili na Facebooku, Instagramie, TikToku i LinkedIn: strategia, plan treści, grafiki, rolki, moderacja i raporty; wycena indywidualna.
+- [Branding](https://topstrony.pl/uslugi/branding/): logo, kolory, typografia, księga znaku i materiały firmowe; projekt logo od 800 zł netto, pełna identyfikacja wyceniana indywidualnie.
 
 ## Baza wiedzy
 - [Baza wiedzy](https://topstrony.pl/baza-wiedzy/): artykuły o stronach internetowych, SEO i marketingu.
