@@ -938,3 +938,21 @@ body{margin:0}
 .mnav-cta .soc{margin-top:2px !important}
 .mnav-cta .soc a{width:38px;height:38px}
 @media (max-height:700px){.mnav-links a{font-size:19px;padding:8px 0}.mnav-cta{padding-top:12px}}
+
+/* usługi: tło graficzne + kafelek klikalny w całości */
+.acc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:.45;mix-blend-mode:luminosity;pointer-events:none;transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.acc-item.is-active .acc-bg{opacity:.85;mix-blend-mode:normal}
+.acc-item.is-active:hover .acc-bg{transform:scale(1.03)}
+.acc-item::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,10,7,.72) 0%,rgba(6,10,7,.35) 55%,rgba(6,10,7,.1) 100%)}
+.acc-item:not(.is-active)::before{background:rgba(6,10,7,.45)}
+.acc-grid,.acc-icon{z-index:1}
+.acc-link{position:absolute;inset:0;z-index:2;border-radius:26px}
+.acc-link:focus-visible{outline:3px solid #60AD26;outline-offset:-3px}
+.acc-body{z-index:3;pointer-events:none}
+.acc-body a{pointer-events:auto}
+.acc-tab{z-index:3}
+.acc-q{color:#fff;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.45)}
+.acc-q:hover{text-decoration-color:#fff}
+.acc-body a.acc-q{color:#fff}
+.acc-item.is-active .acc-icon{opacity:0}
+.acc-item:not(.is-active) .acc-icon{opacity:.07}

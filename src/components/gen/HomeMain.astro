@@ -70,21 +70,18 @@ const { v } = Astro.props;
       <div class="acc rv d1">
         {(v.services ?? []).map((sv) => (<Fragment>
           <div class={`acc-item ${sv?.cls ?? ''}`} data-srv={sv?.i} style={`background: ${sv?.bg ?? ''}`}>
+            <img class="acc-bg" src={sv?.img} alt="" aria-hidden="true" loading="lazy" decoding="async" width="1344" height="752">
             <div aria-hidden="true" class="acc-grid"></div>
             <svg aria-hidden="true" class="acc-icon" viewBox="0 0 24 24" fill="none" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round"><path d={sv?.icon}></path></svg>
             <div data-if="srv-a" data-i={sv.i} hidden={!sv?.active}>
+              <a href={sv?.href} class="acc-link" aria-label={`Przejdź do usługi: ${sv?.title ?? ''}`}></a>
               <div class="acc-body">
                 <div style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #C8F29E">{sv?.n} / 06</div>
                 <h3 class="h" style="margin: 14px 0 0; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.04; font-weight: 700; color: #FFFFFF">{sv?.title}</h3>
                 <p style="margin: 16px 0 0; max-width: 540px; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.88)">{sv?.text}</p>
-                <ul style="list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; max-width: 640px">
-                  {(sv?.chips ?? []).map((c) => (<Fragment>
-                    <li><a href={sv?.href} class="chip">{c}</a></li>
-                  </Fragment>))}
-                </ul>
                 <div style="margin-top: 28px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap">
                   <a href={sv?.href} class="btn btn-w">{sv?.cta} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg></a>
-                  <span style="font-size: 15px; color: rgba(255,255,255,.78)">Wycena indywidualna · odpowiedź w 24 h</span>
+                  <a href="/kontakt/" class="acc-q">Zapytaj o wycenę</a>
                 </div>
               </div>
             </div>

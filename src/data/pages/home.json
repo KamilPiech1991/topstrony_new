@@ -600,8 +600,8 @@
   {
    "short": "Strony www",
    "title": "Strony internetowe",
-   "href": "/kontakt/",
-   "cta": "Zapytaj o stronę",
+   "href": "/uslugi/strony-internetowe/",
+   "cta": "Przejdź do usługi",
    "bg": "linear-gradient(155deg, #3B7A2A 0%, #23461C 55%, #18301A 100%)",
    "icon": "M3 5h18v12H3zM8 21h8M12 17v4M3 9h18",
    "text": "Strony firmowe, wizytówki i landing page projektowane od zera, kodowane w Astro albo lekkim WordPressie. Ładują się w ułamku sekundy i są gotowe pod Google od dnia startu. Po publikacji dbamy o aktualizacje i bezpieczeństwo.",
@@ -617,13 +617,14 @@
    "n": "01",
    "active": true,
    "closed": false,
-   "cls": "is-active"
+   "cls": "is-active",
+   "img": "/img/uslugi/strony.webp"
   },
   {
    "short": "Sklepy",
    "title": "Sklepy e-commerce",
-   "href": "/kontakt/",
-   "cta": "Zapytaj o sklep",
+   "href": "/uslugi/sklepy-internetowe/",
+   "cta": "Przejdź do usługi",
    "bg": "linear-gradient(155deg, #6B6A2C 0%, #403F1C 55%, #2A2914 100%)",
    "icon": "M6 6h15l-1.5 9h-12zM6 6L5 3H2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z",
    "text": "Sklepy WooCommerce i Shopify z płatnościami online, kurierami i kartami produktów, które sprzedają. Feed do Google Merchant Center i kampanie produktowe od pierwszego dnia.",
@@ -639,13 +640,14 @@
    "n": "02",
    "active": false,
    "closed": true,
-   "cls": ""
+   "cls": "",
+   "img": "/img/uslugi/sklepy.webp"
   },
   {
    "short": "SEO · AEO · GEO",
    "title": "Pozycjonowanie SEO, AEO i GEO",
-   "href": "#ai",
-   "cta": "Zobacz, jak działamy",
+   "href": "/uslugi/pozycjonowanie-seo/",
+   "cta": "Przejdź do usługi",
    "bg": "linear-gradient(155deg, #23705A 0%, #164536 55%, #10302A 100%)",
    "icon": "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5",
    "text": "Audyt, treści, linki i wizytówka Google, która wynosi firmę do Map. Do tego optymalizacja pod odpowiedzi ChatGPT, Gemini i AI Overviews, żeby to Ciebie polecała sztuczna inteligencja.",
@@ -661,13 +663,14 @@
    "n": "03",
    "active": false,
    "closed": true,
-   "cls": ""
+   "cls": "",
+   "img": "/img/uslugi/seo.webp"
   },
   {
    "short": "Google i Meta Ads",
    "title": "Kampanie Google Ads i Meta Ads",
-   "href": "/kontakt/",
-   "cta": "Zapytaj o kampanię",
+   "href": "/uslugi/kampanie-google-meta-ads/",
+   "cta": "Przejdź do usługi",
    "bg": "linear-gradient(155deg, #2D5F78 0%, #1C3C4C 55%, #142A36 100%)",
    "icon": "M3 3v18h18M7 14l4-4 3 3 6-6",
    "text": "Reklamy w wyszukiwarce, Performance Max, YouTube oraz kampanie na Facebooku i Instagramie. Mierzymy każde połączenie i formularz w GA4, więc budżet trafia tam, gdzie są klienci.",
@@ -683,13 +686,14 @@
    "n": "04",
    "active": false,
    "closed": true,
-   "cls": ""
+   "cls": "",
+   "img": "/img/uslugi/ads.webp"
   },
   {
    "short": "Social media",
    "title": "Obsługa social media",
-   "href": "/kontakt/",
-   "cta": "Zapytaj o obsługę",
+   "href": "/uslugi/social-media/",
+   "cta": "Przejdź do usługi",
    "bg": "linear-gradient(155deg, #6A3A6E 0%, #432447 55%, #2D1A30 100%)",
    "icon": "M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0M2 12h20M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16",
    "text": "Prowadzimy profile firm na Facebooku, Instagramie i TikToku: strategia, kalendarz treści, grafiki, karuzele i rolki wideo. Raport co miesiąc z zasięgów i zapytań.",
@@ -705,13 +709,14 @@
    "n": "05",
    "active": false,
    "closed": true,
-   "cls": ""
+   "cls": "",
+   "img": "/img/uslugi/social.webp"
   },
   {
    "short": "Branding",
    "title": "Branding i identyfikacja wizualna",
-   "href": "/kontakt/",
-   "cta": "Zapytaj o branding",
+   "href": "/uslugi/branding/",
+   "cta": "Przejdź do usługi",
    "bg": "linear-gradient(155deg, #7A5530 0%, #4C361F 55%, #332417 100%)",
    "icon": "M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z",
    "text": "Logo, kolory, typografia i księga znaku, które budują rozpoznawalność. Projektujemy też wizytówki, materiały drukowane i szablony do social mediów w jednym stylu.",
@@ -727,7 +732,8 @@
    "n": "06",
    "active": false,
    "closed": true,
-   "cls": ""
+   "cls": "",
+   "img": "/img/uslugi/branding.webp"
   }
  ],
  "sources": [
