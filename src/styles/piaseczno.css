@@ -153,3 +153,21 @@
   .pz-st::before,.pz-st::after,.pz-st.is-on .pz-node,.pz-stc::after{animation:none!important}
   .pz-gs .pz-stc{opacity:1;transform:none;transition:none}
 }
+
+/* hero na cały pierwszy ekran: większe zdjęcie, szersza treść, slider realizacji dopiero po przewinięciu */
+.pz-hero{min-height:calc(100svh - 72px)}
+.pz-hero-in{padding-top:clamp(120px,14vh,180px);padding-bottom:clamp(40px,6vh,72px)}
+.pz-hero-bg{object-position:50% 45%}
+.pz-h1{font-size:clamp(36px,5.6vw,88px);max-width:none}
+.pz-sub{margin-top:16px;font-size:clamp(18px,2vw,28px);max-width:1100px}
+.pz-lead{margin-top:18px;max-width:880px;font-size:clamp(16px,1.25vw,19px);line-height:1.6}
+.pz-cta{margin-top:30px}
+.pz-stats{margin-top:clamp(32px,6vh,64px);max-width:none;gap:16px}
+.pz-stats li{padding:20px 22px}
+.pz-stats b{font-size:clamp(24px,2.4vw,34px)}
+.pz-stats span{font-size:15px}
+@media (max-width:900px){.pz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pz-hero{min-height:calc(100svh - 64px)}.pz-hero-in{padding-top:96px;padding-bottom:28px}.pz-stats{gap:10px}.pz-stats li{padding:14px}}
+.pz-h1{font-size:clamp(36px,4.9vw,76px)}
+.pz-hero-in{padding-top:clamp(56px,8vh,110px);padding-bottom:clamp(32px,5vh,56px)}
+.pz-stats{margin-top:clamp(28px,4.5vh,52px)}
