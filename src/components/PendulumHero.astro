@@ -1,32 +1,52 @@
 ---
 // Wahadło z logo w hero: kafelek na linie kołysze się nad planszą i „ściera” hasła,
 // odsłaniając kolejne. Kafelek można złapać i rzucić.
-const states = [
-  { t: 'Pomożemy Ci zbudować markę', bg: '#0F1F12', fg: '#F3F6F1', sub: '#9BDB66' },
-  { t: 'która zdominuje konkurencję', bg: '#60AD26', fg: '#0A0E0B', sub: '#0A0E0B' },
-  { t: 'Twój sukces', bg: '#F3F6F1', fg: '#141914', sub: '#3F7A15' },
-  { t: 'to nasz sukces', bg: '#0A0E0B', fg: '#9BDB66', sub: '#F3F6F1' },
-];
+type State = { t: string; bg: string; fg: string; sub: string; img?: string; ov?: string };
+interface Props {
+  states?: State[];
+  sub?: string;
+  herb?: { src: string; alt: string };
+  ctas?: { href: string; label: string; cls: 'g' | 'w' }[];
+  hint?: string;
+  proof?: boolean;
+}
+const {
+  states = [
+    { t: 'Pomożemy Ci zbudować markę', bg: '#0F1F12', fg: '#F3F6F1', sub: '#9BDB66' },
+    { t: 'która zdominuje konkurencję', bg: '#60AD26', fg: '#0A0E0B', sub: '#0A0E0B' },
+    { t: 'Twój sukces', bg: '#F3F6F1', fg: '#141914', sub: '#3F7A15' },
+    { t: 'to nasz sukces', bg: '#0A0E0B', fg: '#9BDB66', sub: '#F3F6F1' },
+  ],
+  sub = 'Strony · SEO · Google Ads · Meta Ads · Social media',
+  herb,
+  ctas = [
+    { href: '/kontakt/', label: 'Darmowa wycena w 24 h', cls: 'g' },
+    { href: '/case-studies/', label: 'Zobacz efekty', cls: 'w' },
+  ],
+  hint = herb ? 'złap herb i rzuć' : 'złap logo i rzuć',
+  proof = false,
+} = Astro.props;
 const label = states.map((s) => s.t).join(' ');
+const layerStyle = (s: State) => `--bg:${s.bg};--fg:${s.fg};--sub:${s.sub}` + (s.img ? `;background-image:linear-gradient(${s.ov},${s.ov}),url(${s.img})` : '');
 ---
 <div class="ph h-in" data-ph>
-  <p class="sr-only">{label}</p>
+  <p class="sr-only">{label}{proof && ' Ocena 5,0 na 5 w Google, 20 opinii.'}</p>
   <div class="ph-stage" data-ph-stage>
     {states.map((s, i) => (
-      <div aria-hidden="true" class={`ph-layer${i === 0 ? ' is-cur' : ''}`} data-ph-layer style={`--bg:${s.bg};--fg:${s.fg};--sub:${s.sub}`}>
+      <div aria-hidden="true" class={`ph-layer${s.img ? ' has-img' : ''}${i === 0 ? ' is-cur' : ''}`} data-ph-layer style={layerStyle(s)}>
         <p class="ph-t">{s.t}</p>
-        <p class="ph-sub">Strony · SEO · Google Ads · Meta Ads · Social media</p>
+        <p class="ph-sub">{sub}</p>
+        {proof && <span class="ph-proof"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="ph-st"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg></span><span><b>5,0</b> w Google · 20 opinii</span></span>}
       </div>
     ))}
     <svg class="ph-rope" data-ph-rope aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0" /><circle data-ph-knot r="5" cx="0" cy="4" /></svg>
-    <button type="button" class="ph-tile" data-ph-tile aria-label="Logo top.strony, złap i rzuć" tabindex="-1">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="13" fill="#0A0E0B" stroke="rgba(255,255,255,.28)" stroke-width="2"/><path d="M27 13h8v10h9v7h-9v14c0 3 1.4 4 4 4 1.6 0 3.4-.4 5-1.1v7.3c-2 .9-4.6 1.4-7.4 1.4C30 55.6 27 52 27 45.4V30h-6v-7h6z" fill="#F3F6F1"/><circle cx="50" cy="48" r="5" fill="#60AD26"/></svg>
+    <button type="button" class={`ph-tile${herb ? ' ph-tile-herb' : ''}`} data-ph-tile aria-label={herb ? `${herb.alt}, złap i rzuć` : 'Logo top.strony, złap i rzuć'} tabindex="-1">
+      {herb ? <img src={herb.src} alt="" width="180" height="232" draggable="false" decoding="async" /> : <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="13" fill="#0A0E0B" stroke="rgba(255,255,255,.28)" stroke-width="2"/><path d="M27 13h8v10h9v7h-9v14c0 3 1.4 4 4 4 1.6 0 3.4-.4 5-1.1v7.3c-2 .9-4.6 1.4-7.4 1.4C30 55.6 27 52 27 45.4V30h-6v-7h6z" fill="#F3F6F1"/><circle cx="50" cy="48" r="5" fill="#60AD26"/></svg>}
     </button>
     <div class="ph-ctas">
-      <a href="/kontakt/" class="ph-btn ph-btn-g" data-magnetic>Darmowa wycena w 24 h</a>
-      <a href="/case-studies/" class="ph-btn ph-btn-w" data-magnetic>Zobacz efekty</a>
+      {ctas.map((c) => <a href={c.href} class={`ph-btn ph-btn-${c.cls}`} data-magnetic>{c.label}</a>)}
     </div>
-    <span class="ph-hint" aria-hidden="true">złap logo i rzuć</span>
+    <span class="ph-hint" aria-hidden="true">{hint}</span>
   </div>
 </div>
 
@@ -45,6 +65,13 @@ const label = states.map((s) => s.t).join(' ');
   .ph-rope line{stroke:var(--rope,#0A0E0B);stroke-width:1.8;stroke-linecap:round;opacity:.8;transition:stroke .3s}
   .ph-tile{position:absolute;left:0;top:0;z-index:4;width:clamp(54px,6vw,76px);height:clamp(54px,6vw,76px);margin:0;padding:0;border:0;background:none;cursor:grab;transform-origin:50% 0;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));will-change:transform}
   .ph-tile:active{cursor:grabbing}
+  .ph-tile-herb{width:clamp(72px,6.7vw,96px);height:clamp(72px,6.7vw,96px);border-radius:50%;background:#fff;filter:none;box-shadow:0 14px 22px rgba(0,0,0,.35);display:grid;place-items:center;touch-action:none}
+  .ph-tile-herb img{width:62%;height:auto;margin-top:-4%;pointer-events:none;-webkit-user-drag:none}
+  .ph-layer.has-img{background-size:cover;background-position:center bottom;background-repeat:no-repeat}
+  .ph-proof{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:8px 16px 8px 10px;border-radius:999px;background:#fff;color:#0A0E0B;font:600 14px Inter,sans-serif;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.18)}
+  .ph-proof svg{display:block}
+  .ph-st{display:inline-flex;gap:2px}
+  .ph-proof b{font-weight:800}
   .ph-tile svg{display:block;width:100%;height:100%}
   .ph-ctas{position:absolute;left:50%;bottom:clamp(28px,6vh,64px);transform:translateX(-50%);z-index:6;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 32px)}
   .ph-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;font-family:Inter,sans-serif;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.18);transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
@@ -55,7 +82,7 @@ const label = states.map((s) => s.t).join(' ');
   .ph-btn-w{background:#FFFFFF;color:#0A0E0B;border:0}
   .ph-hint{position:absolute;left:18px;bottom:14px;z-index:5;font-size:12px;font-weight:600;letter-spacing:.04em;color:#fff;background:rgba(10,14,11,.55);padding:6px 10px;border-radius:999px;pointer-events:none;transition:opacity .4s}
   .ph.is-touched .ph-hint{opacity:0}
-  @media (max-width:640px){:global(.hero.hero-ph > .wrap){margin-top:40px}.ph-ctas{flex-direction:column;width:calc(100% - 40px);bottom:72px}.ph-btn{width:100%}.ph-hint{bottom:24px}.ph-stage{min-height:420px}.ph-layer{justify-content:flex-start;padding:27vh 12px 0;gap:14px}.ph-t{font-size:10.6vw;max-width:none;letter-spacing:-.045em}.ph-sub{letter-spacing:.12em}}
+  @media (max-width:640px){:global(.hero.hero-ph > .wrap){margin-top:40px}.ph-ctas{flex-direction:column;width:calc(100% - 40px);bottom:72px}.ph-btn{width:100%}.ph-hint{bottom:24px}.ph-stage{min-height:420px}.ph-layer{justify-content:flex-start;padding:27vh 12px 0;gap:14px}.ph-t{font-size:10.6vw;max-width:none;letter-spacing:-.045em}.ph-sub{letter-spacing:.12em}.ph-layer.has-img{background-position:78% center}.ph-proof{font-size:13px;gap:8px;margin-top:4px}}
 </style>
 
 <script>

@@ -1,6 +1,7 @@
 ---
 import ClientsGrid from '../../../components/ClientsGrid.astro';
 import WorkMarquee from '../../../components/WorkMarquee.astro';
+import PendulumHero from '../../../components/PendulumHero.astro';
 import Base from '../../../layouts/Base.astro';
 import v from '../../../data/pages/srv-strony.json';
 import { crumbs, faqLd, SITE, MAP_PLACE, mapEmbed } from '../../../data/site';
@@ -86,15 +87,23 @@ const ld = [
   faqLd(faqs),
   crumbs([['Strona główna', '/'], ['Usługi', '/uslugi/'], ['Strony internetowe', '/uslugi/strony-internetowe/'], ['Strony internetowe Piaseczno', path]]),
 ];
+const H = '/img/piaseczno/hero/';
+const phStates = [
+  { t: 'Strony internetowe w Piasecznie', bg: '#0F1F12', fg: '#F3F6F1', sub: '#9BDB66', img: H + 'plan-ciemny.webp', ov: 'rgba(10,14,11,.42)' },
+  { t: 'które przyciągną klientów z okolicy', bg: '#60AD26', fg: '#0A0E0B', sub: '#0A0E0B', img: H + 'plan-zielony.webp', ov: 'rgba(96,173,38,.42)' },
+  { t: 'Twoja firma', bg: '#F3F6F1', fg: '#141914', sub: '#3F7A15', img: H + 'plan-jasny.webp', ov: 'rgba(243,246,241,.42)' },
+  { t: 'pierwsza w Mapach Google', bg: '#0A0E0B', fg: '#9BDB66', sub: '#F3F6F1', img: H + 'plan-czarny.webp', ov: 'rgba(10,14,11,.42)' },
+];
 // Opinie: każda opinia raz w HTML (bez powtórzeń między stronami lokalnymi); pętlę karuzeli uzupełnia skrypt
 const revSeen = new Set<string>();
 const revRows = (home.reviewRows ?? []).map((r: any) => ({ ...r, items: (r.items ?? []).filter((x: any) => { const k = x.name + x.text; if (revSeen.has(k)) return false; revSeen.add(k); return true; }) }));
 ---
 <Base v={v} page="local-piaseczno" path={path} jsonLd={ld} title={title} description={description} image="/img/piaseczno/rynek-piaseczno-og.jpg">
   <main id="main" class="pz">
-  <section class="pz-hero" aria-labelledby="pz-h1">
-    <img class="pz-hero-bg" src="/img/piaseczno/rynek-piaseczno.webp" alt="Rynek w Piasecznie z ratuszem i fontanną na placu Piłsudskiego" width="2000" height="1333" fetchpriority="high" decoding="async">
-    <div class="pz-hero-ov" aria-hidden="true"></div>
+  <section class="hero hero-ph pz-ph" aria-label="Strony internetowe w Piasecznie">
+    <PendulumHero states={phStates} sub="Strony · SEO lokalne · Mapy Google · Piaseczno" herb={{ src: H + 'herb-piaseczno.webp', alt: 'Herb Piaseczna' }} ctas={[{ href: '/kontakt/', label: 'Darmowa wycena w 24 h', cls: 'g' }, { href: '/kontakt/', label: 'Umów konsultację', cls: 'w' }]} proof />
+  </section>
+  <section class="pz-hero pz-intro" aria-labelledby="pz-h1">
     <div class="wrap pz-hero-in">
       <nav class="pz-crumbs" aria-label="Okruszki"><ol><li><a href="/">Strona główna</a></li><li><a href="/uslugi/">Usługi</a></li><li><a href="/uslugi/strony-internetowe/">Strony internetowe</a></li><li aria-current="page">Strony internetowe Piaseczno</li></ol></nav>
       <p class="pz-pin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FD35A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Biuro w Piasecznie · ul. Strusia 3C</p>

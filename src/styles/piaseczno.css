@@ -171,3 +171,9 @@
 .pz-h1{font-size:clamp(36px,4.9vw,76px)}
 .pz-hero-in{padding-top:clamp(56px,8vh,110px);padding-bottom:clamp(32px,5vh,56px)}
 .pz-stats{margin-top:clamp(28px,4.5vh,52px)}
+/* hero z wahadłem i herbem; pod nim intro z H1, okruszkami i liczbami */
+.pz-ph{padding-bottom:0!important}
+.pz-ph > .ph{margin:0}
+.pz-intro{min-height:0!important;background:#0A0E0B}
+.pz-intro .pz-hero-in{padding-top:clamp(40px,7vh,80px);padding-bottom:clamp(40px,7vh,80px)}
+@media (max-width:640px){.pz-intro .pz-hero-in{padding-top:36px;padding-bottom:36px}}
