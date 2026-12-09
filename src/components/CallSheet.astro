@@ -1,0 +1,172 @@
+---
+// Pop-up „Zadzwoń” na telefonie: otwiera go przycisk ze słuchawką w nagłówku (.hdr-call, do 640 px).
+// Połączenie zaczyna się dopiero po przesunięciu słuchawki w prawo (chroni przed przypadkowym telefonem).
+const TEL = '+48501784882';
+const BARS = [8,14,22,30,18,26,34,22,14,26,18,10,6,6,10,14,8,18,26,14,30,22,12,24,16,10];
+---
+<dialog class="cs" id="cs" aria-labelledby="cs-h">
+  <div class="cs-box">
+    <button type="button" class="cs-x" data-cs-close aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="cs-h" class="cs-h">Masz projekt w głowie?<em>Pogadajmy.</em></h2>
+
+    <div class="cs-card">
+      <div class="cs-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="cs-top">
+        <span class="cs-live" data-cs-live><i></i><span data-cs-live-t>Online</span></span>
+        <span class="cs-clock">Piaseczno · <b data-cs-clock>--:--</b></span>
+      </div>
+
+      <div class="cs-av">
+        <img src="/img/kamil-piech-call.webp" alt="Kamil Piech" width="180" height="180" loading="lazy" decoding="async">
+      </div>
+      <p class="cs-name">Kamil Piech</p>
+      <p class="cs-sub" data-cs-sub>Odbieram osobiście · pn–pt 9–20</p>
+
+      <div class="cs-wave" aria-hidden="true">
+        {BARS.map((h, i) => <i style={`--i:${i};height:${h}px`}></i>)}
+      </div>
+
+      <div class="cs-slide" data-cs-slide>
+        <span class="cs-txtw"><span class="cs-txt" data-cs-txt>Przesuń, aby zadzwonić</span><span class="cs-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></span>
+        <button type="button" class="cs-knob" data-cs-knob aria-label="Zadzwoń na 501 784 882. Przesuń w prawo albo naciśnij Enter.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+        </button>
+      </div>
+      <p class="cs-num">501 784 882</p>
+    </div>
+  </div>
+</dialog>
+
+<script define:vars={{ TEL }}>
+  (() => {
+    const dlg = document.getElementById('cs');
+    if (!dlg || !dlg.showModal) return;
+    const knob = dlg.querySelector('[data-cs-knob]');
+    const slide = dlg.querySelector('[data-cs-slide]');
+    const txt = dlg.querySelector('[data-cs-txt]');
+    const clock = dlg.querySelector('[data-cs-clock]');
+    const live = dlg.querySelector('[data-cs-live]');
+    const liveT = dlg.querySelector('[data-cs-live-t]');
+    const sub = dlg.querySelector('[data-cs-sub]');
+    const mq = matchMedia('(max-width:640px)');
+    let timer = 0;
+
+    const tick = () => {
+      const now = new Date();
+      const f = new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', weekday: 'short', hour12: false });
+      const parts = Object.fromEntries(f.formatToParts(now).map((p) => [p.type, p.value]));
+      clock.textContent = `${parts.hour}:${parts.minute}`;
+      const h = +parts.hour, wd = parts.weekday;
+      const open = !/sob|niedz/i.test(wd) && h >= 9 && h < 20;
+      live.classList.toggle('off', !open);
+      liveT.textContent = open ? 'Online' : 'Poza godzinami';
+      sub.textContent = open ? 'Odbieram osobiście · pn–pt 9–20' : 'Teraz poza godzinami · oddzwonię';
+    };
+
+    const reset = () => { dlg.classList.remove('is-calling'); knob.style.transform = ''; slide.style.setProperty('--p', 0); txt.textContent = 'Przesuń, aby zadzwonić'; };
+    const open = () => { reset(); tick(); clearInterval(timer); timer = setInterval(tick, 15000); dlg.showModal(); requestAnimationFrame(() => dlg.classList.add('is-open')); };
+    const close = () => { dlg.classList.remove('is-open'); clearInterval(timer); setTimeout(() => dlg.open && dlg.close(), 220); };
+    const call = () => {
+      dlg.classList.add('is-calling');
+      txt.textContent = 'Łączę…';
+      if (window.gtag) window.gtag('event', 'phone_call', { method: 'slide', location: 'header_mobile' });
+      setTimeout(() => { location.href = 'tel:' + TEL; }, 180);
+      setTimeout(close, 1600);
+    };
+
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('.hdr-call');
+      if (!a || !mq.matches) return;
+      e.preventDefault();
+      open();
+    });
+    dlg.querySelectorAll('[data-cs-close]').forEach((b) => b.addEventListener('click', close));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+
+    // przeciąganie słuchawki
+    let x0 = 0, dx = 0, max = 0, drag = false;
+    knob.addEventListener('pointerdown', (e) => {
+      drag = true; x0 = e.clientX; dx = 0;
+      max = slide.clientWidth - knob.offsetWidth - 2 * knob.offsetLeft;
+      knob.setPointerCapture(e.pointerId);
+      dlg.classList.add('is-drag');
+    });
+    knob.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      dx = Math.max(0, Math.min(max, e.clientX - x0));
+      knob.style.transform = `translateX(${dx}px)`;
+      slide.style.setProperty('--p', (dx / max).toFixed(3));
+    });
+    const end = () => {
+      if (!drag) return;
+      drag = false; dlg.classList.remove('is-drag');
+      if (dx >= max * 0.82) { knob.style.transform = `translateX(${max}px)`; slide.style.setProperty('--p', 1); call(); }
+      else { knob.style.transform = ''; slide.style.setProperty('--p', 0); }
+    };
+    knob.addEventListener('pointerup', end);
+    knob.addEventListener('pointercancel', end);
+    // klawiatura: Enter / spacja (click z detail 0); stuknięcie palcem nie dzwoni
+    knob.addEventListener('click', (e) => { if (e.detail === 0) call(); });
+  })();
+</script>
+
+<style>
+  .cs{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;max-width:none;height:100%;max-height:none;background:transparent;color:#F3F6F1;overflow:hidden}
+  .cs::backdrop{background:rgba(4,6,5,0);transition:background .22s}
+  .cs.is-open::backdrop{background:rgba(4,6,5,.72);backdrop-filter:blur(6px)}
+  .cs-box{position:absolute;left:10px;right:10px;bottom:10px;max-height:calc(100% - 20px);overflow:auto;padding:28px 18px 18px;border-radius:28px;background:#050706;border:1px solid rgba(155,219,102,.35);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(40px);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .22s}
+  .cs.is-open .cs-box{transform:none;opacity:1}
+  .cs-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#F3F6F1;display:grid;place-items:center;cursor:pointer}
+  .cs-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+  .cs-h{margin:0 48px 22px 6px;font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:30px;line-height:1.08;letter-spacing:-.03em;color:#F3F6F1}
+  .cs-h em{display:block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:36px;letter-spacing:-.01em;color:#9BDB66}
+
+  .cs-card{position:relative;overflow:hidden;padding:18px 16px 16px;border-radius:24px;background:radial-gradient(120% 70% at 50% 30%,#141c15,#0b0f0c 70%);border:1px solid rgba(255,255,255,.08);text-align:center}
+  .cs-rings{position:absolute;left:50%;top:150px;width:0;height:0;pointer-events:none}
+  .cs-rings i{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;border:1px solid rgba(155,219,102,.28);animation:cs-ring 3.6s ease-out infinite}
+  .cs-rings i:nth-child(1){--s:210px}
+  .cs-rings i:nth-child(2){--s:330px;animation-delay:.5s;border-color:rgba(155,219,102,.18)}
+  .cs-rings i:nth-child(3){--s:460px;animation-delay:1s;border-color:rgba(155,219,102,.1)}
+  @keyframes cs-ring{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  .cs-top{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+  .cs-live{display:inline-flex;align-items:center;gap:8px;color:#F3F6F1}
+  .cs-live i{width:12px;height:12px;border-radius:50%;background:#3DD16B;box-shadow:0 0 0 4px rgba(61,209,107,.2);animation:cs-dot 1.6s ease-in-out infinite}
+  .cs-live.off i{background:#E2A33A;box-shadow:0 0 0 4px rgba(226,163,58,.2)}
+  @keyframes cs-dot{50%{box-shadow:0 0 0 8px rgba(61,209,107,0)}}
+  .cs-clock{color:#8C978A}.cs-clock b{font-weight:500;color:#C3CCC0}
+
+  .cs-av{position:relative;width:136px;height:136px;margin:26px auto 0;border-radius:50%;padding:4px;background:#60AD26;box-shadow:0 0 0 6px rgba(96,173,38,.16),0 0 60px rgba(155,219,102,.35)}
+  .cs-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #050706}
+  .cs-name{position:relative;margin:18px 0 0;font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;color:#F3F6F1}
+  .cs-sub{position:relative;margin:4px 0 0;font-size:15px;color:#9aa598}
+
+  .cs-wave{position:relative;display:flex;justify-content:center;align-items:center;gap:4px;height:46px;margin:18px 0 18px}
+  .cs-wave i{width:4px;border-radius:3px;background:#9BDB66;animation:cs-bar 1.1s ease-in-out infinite;animation-delay:calc(var(--i) * -71ms)}
+  .cs-wave i:nth-child(n+14){background:rgba(255,255,255,.22)}
+  @keyframes cs-bar{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+
+  .cs-slide{--p:0;position:relative;height:72px;border-radius:999px;background:#151b16;border:1px solid rgba(255,255,255,.08);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  .cs-slide::before{content:"";position:absolute;inset:0;width:calc(36px + var(--p) * (100% - 36px));background:linear-gradient(90deg,rgba(96,173,38,.35),rgba(96,173,38,.12));border-radius:inherit}
+  .cs-txtw{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:8px;padding-left:66px;opacity:calc(1 - var(--p) * 1.6)}
+  .cs-txt{font-weight:700;font-size:15px;white-space:nowrap;color:transparent;background:linear-gradient(100deg,#7d887b 0%,#7d887b 40%,#fff 50%,#7d887b 60%,#7d887b 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:cs-shine 2.4s linear infinite}
+  @keyframes cs-shine{from{background-position:100% 0}to{background-position:-50% 0}}
+  .cs-chev{display:flex}
+  .cs-chev svg{width:16px;height:16px;fill:none;stroke:#9BDB66;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-right:-6px;animation:cs-chev 1.4s ease-in-out infinite}
+  .cs-chev svg:nth-child(2){animation-delay:.15s}.cs-chev svg:nth-child(3){animation-delay:.3s}
+  @keyframes cs-chev{0%,100%{opacity:.15}40%{opacity:1}}
+  .cs-knob{all:unset;box-sizing:border-box;position:absolute;left:6px;top:6px;width:60px;height:60px;border-radius:50%;background:#60AD26;color:#fff;display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 0 0 6px rgba(96,173,38,.18),0 8px 24px rgba(96,173,38,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1);animation:cs-nudge 2.6s cubic-bezier(.3,.7,.3,1) infinite .8s}
+  .cs-knob svg{width:26px;height:26px;fill:currentColor;animation:cs-ring-ph 2.6s ease-in-out infinite .8s}
+  .cs-knob:focus-visible{outline:3px solid #9BDB66;outline-offset:4px}
+  @keyframes cs-nudge{0%,55%,100%{translate:0}20%{translate:46px}32%{translate:46px}}
+  @keyframes cs-ring-ph{0%,8%,40%,100%{rotate:0}12%{rotate:-14deg}16%{rotate:12deg}20%{rotate:-8deg}24%{rotate:0}}
+  .cs.is-drag .cs-knob,.cs.is-calling .cs-knob{transition:none;animation:none;cursor:grabbing}
+  .cs.is-drag .cs-knob svg,.cs.is-calling .cs-knob svg{animation:none}
+  .cs.is-calling .cs-knob{transition:transform .2s ease}
+  .cs.is-calling .cs-txtw{opacity:1;padding:0 72px 0 0}.cs.is-calling .cs-txt{color:#fff;background:none;animation:none}.cs.is-calling .cs-chev{display:none}
+  .cs-num{position:relative;margin:12px 0 0;font-size:14px;letter-spacing:.06em;color:#8C978A}
+
+  @media (min-width:641px){.cs-box{left:50%;right:auto;bottom:50%;width:400px;translate:-50% 50%}}
+  @media (max-height:700px){.cs-av{width:104px;height:104px;margin-top:16px}.cs-wave{height:34px;margin:10px 0}.cs-h{font-size:26px}.cs-h em{font-size:30px}.cs-rings{top:126px}}
+  @media (prefers-reduced-motion:reduce){.cs-rings i,.cs-live i,.cs-wave i,.cs-txt,.cs-chev svg,.cs-knob,.cs-knob svg{animation:none}.cs-txt{color:#c3ccc0;background:none}}
+</style>
