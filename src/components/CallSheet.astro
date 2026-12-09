@@ -2,12 +2,11 @@
 // Pop-up „Zadzwoń”: otwiera go każdy link tel: do numeru 501 784 882 na stronie — tylko na urządzeniach dotykowych (telefon, tablet). Na komputerze link działa zwyczajnie.
 // Połączenie zaczyna się dopiero po przesunięciu słuchawki w prawo (chroni przed przypadkowym telefonem).
 const TEL = '+48501784882';
-const BARS = [8,14,22,30,18,26,34,22,14,26,18,10,6,6,10,14,8,18,26,14,30,22,12,24,16,10];
 ---
 <dialog class="cs" id="cs" aria-labelledby="cs-h">
   <div class="cs-box">
     <button type="button" class="cs-x" data-cs-close aria-label="Zamknij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <h2 id="cs-h" class="cs-h">Masz projekt w głowie?<em>Pogadajmy.</em></h2>
+    <h2 id="cs-h" class="cs-h">Porozmawiajmy</h2>
 
     <div class="cs-card">
       <div class="cs-rings" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -22,9 +21,6 @@ const BARS = [8,14,22,30,18,26,34,22,14,26,18,10,6,6,10,14,8,18,26,14,30,22,12,2
       <p class="cs-name">Kamil Piech</p>
       <p class="cs-sub" data-cs-sub>Odbieram osobiście · pn–pt 9–20</p>
 
-      <div class="cs-wave" aria-hidden="true">
-        {BARS.map((h, i) => <i style={`--i:${i};height:${h}px`}></i>)}
-      </div>
 
       <div class="cs-slide" data-cs-slide>
         <span class="cs-txtw"><span class="cs-txt" data-cs-txt>Przesuń, aby zadzwonić</span><span class="cs-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></span>
@@ -142,12 +138,8 @@ const BARS = [8,14,22,30,18,26,34,22,14,26,18,10,6,6,10,14,8,18,26,14,30,22,12,2
   .cs-av{position:relative;width:136px;height:136px;margin:26px auto 0;border-radius:50%;padding:4px;background:#60AD26;box-shadow:0 0 0 6px rgba(96,173,38,.16),0 0 60px rgba(155,219,102,.35)}
   .cs-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #050706}
   .cs-name{position:relative;margin:18px 0 0;font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;color:#F3F6F1}
-  .cs-sub{position:relative;margin:4px 0 0;font-size:15px;color:#9aa598}
+  .cs-sub{position:relative;margin:4px 0 22px;font-size:15px;color:#9aa598}
 
-  .cs-wave{position:relative;display:flex;justify-content:center;align-items:center;gap:4px;height:46px;margin:18px 0 18px}
-  .cs-wave i{width:4px;border-radius:3px;background:#9BDB66;animation:cs-bar 1.1s ease-in-out infinite;animation-delay:calc(var(--i) * -71ms)}
-  .cs-wave i:nth-child(n+14){background:rgba(255,255,255,.22)}
-  @keyframes cs-bar{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
 
   .cs-slide{--p:0;position:relative;height:72px;border-radius:999px;background:#151b16;border:1px solid rgba(255,255,255,.08);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
   .cs-slide::before{content:"";position:absolute;inset:0;width:calc(36px + var(--p) * (100% - 36px));background:linear-gradient(90deg,rgba(96,173,38,.35),rgba(96,173,38,.12));border-radius:inherit}
@@ -170,6 +162,6 @@ const BARS = [8,14,22,30,18,26,34,22,14,26,18,10,6,6,10,14,8,18,26,14,30,22,12,2
   .cs-num{position:relative;margin:12px 0 0;font-size:14px;letter-spacing:.06em;color:#8C978A}
 
   @media (min-width:641px){.cs-box{left:50%;right:auto;bottom:50%;width:400px;translate:-50% 50%}}
-  @media (max-height:700px){.cs-av{width:104px;height:104px;margin-top:16px}.cs-wave{height:34px;margin:10px 0}.cs-h{font-size:26px}.cs-h em{font-size:30px}.cs-rings{top:126px}}
-  @media (prefers-reduced-motion:reduce){.cs-rings i,.cs-live i,.cs-wave i,.cs-txt,.cs-chev svg,.cs-knob,.cs-knob svg{animation:none}.cs-txt{color:#c3ccc0;background:none}}
+  @media (max-height:700px){.cs-av{width:104px;height:104px;margin-top:16px}.cs-h{font-size:26px}.cs-h em{font-size:30px}.cs-rings{top:126px}}
+  @media (prefers-reduced-motion:reduce){.cs-rings i,.cs-live i,.cs-txt,.cs-chev svg,.cs-knob,.cs-knob svg{animation:none}.cs-txt{color:#c3ccc0;background:none}}
 </style>
