@@ -1,5 +1,5 @@
 ---
-// Pop-up „Zadzwoń”: otwiera go każdy link tel: do numeru 501 784 882 na stronie (telefon i komputer).
+// Pop-up „Zadzwoń”: otwiera go każdy link tel: do numeru 501 784 882 na stronie — tylko na urządzeniach dotykowych (telefon, tablet). Na komputerze link działa zwyczajnie.
 // Połączenie zaczyna się dopiero po przesunięciu słuchawki w prawo (chroni przed przypadkowym telefonem).
 const TEL = '+48501784882';
 const BARS = [8,14,22,30,18,26,34,22,14,26,18,10,6,6,10,14,8,18,26,14,30,22,12,24,16,10];
@@ -49,6 +49,7 @@ const BARS = [8,14,22,30,18,26,34,22,14,26,18,10,6,6,10,14,8,18,26,14,30,22,12,2
     const liveT = dlg.querySelector('[data-cs-live-t]');
     const sub = dlg.querySelector('[data-cs-sub]');
     let timer = 0, src = 'inne';
+    const touch = matchMedia('(hover:none) and (pointer:coarse)');
 
     const tick = () => {
       const now = new Date();
@@ -76,7 +77,7 @@ const BARS = [8,14,22,30,18,26,34,22,14,26,18,10,6,6,10,14,8,18,26,14,30,22,12,2
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('a[href^="tel:"]');
       if (!a || a.getAttribute('href').replace(/\D/g, '').slice(-9) !== '501784882') return;
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (!touch.matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       const sec = a.closest('header,footer,section,dialog,nav,aside');
       src = a.className.split(' ')[0] || (sec && (sec.id || sec.className.split(' ')[0])) || 'link';
