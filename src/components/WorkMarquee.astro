@@ -1,5 +1,6 @@
 ---
-// Dwie zapętlone karuzele z realizacjami (pod hero). Rzędy lekko przechylone, jadą w przeciwne strony.
+// Ściana realizacji (pod hero): kolumny zrzutów w perspektywie 3D jadą na przemian w górę i w dół,
+// po lewej tekst z linkiem. Przy wejściu w widok kafelki wjeżdżają po kolei.
 import all from '../data/realizacje.json';
 interface Props { seed?: string }
 const { seed = '' } = Astro.props;
@@ -7,70 +8,111 @@ let h = 0; for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
 const rnd = () => { h = (h * 1103515245 + 12345) >>> 0; return h / 4294967296; };
 const items = (all as any[]).map((x) => ({ t: x.t, l: x.l === 'E-commerce' ? 'Sklep' : x.l === 'Strona www' ? 'Strona' : x.l, img: x.img, href: x.slug ? `/realizacje/${x.slug}/` : '/realizacje/' }));
 if (seed) for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
-const half = Math.ceil(items.length / 2);
-const rows = [items.slice(0, half), items.slice(half)];
+const N = 5;
+const cols = Array.from({ length: N }, (_, c) => items.filter((_, i) => i % N === c));
+const durs = [78, 92, 84, 98, 88];
+const count = items.length;
 ---
-<section class="wm" aria-label="Wybrane realizacje top.strony">
-  {rows.map((row, r) => (
-    <div class={`wm-row wm-r${r + 1}`}>
-      <div class="wm-track">
-        {[0].map((dup) => row.map((x) => (
-          <a href={x.href} class="wm-card" tabindex={dup ? -1 : undefined} aria-hidden={dup ? 'true' : undefined}>
-            <img src={x.img} alt={`Realizacja: ${x.t}`} width="860" height="600" loading="lazy" decoding="async">
-            <span class="wm-tag"><b>{x.t}</b><small>{x.l}</small></span>
+<section class="wm" aria-labelledby="wm-h" data-wm>
+  <div class="wm-wall" aria-label="Zrzuty ekranu realizacji">
+    {cols.map((col, c) => (
+      <div class={`wm-col${c % 2 ? ' wm-down' : ''}`} style={`--d:${durs[c]}s`}>
+        {[0, 1].map((dup) => col.map((x, k) => (
+          <a href={x.href} class="wm-card" tabindex={dup ? -1 : undefined} aria-hidden={dup ? 'true' : undefined} style={`--k:${c + k * 2}`}>
+            <span class="wm-in">
+              <img src={x.img} alt={dup ? '' : `Realizacja: ${x.t}`} width="860" height="600" loading="lazy" decoding="async">
+              <span class="wm-tag"><b>{x.t}</b><small>{x.l}</small></span>
+            </span>
           </a>
         )))}
       </div>
+    ))}
+  </div>
+  <div class="wm-shade" aria-hidden="true"></div>
+  <div class="wm-copy">
+    <p class="wm-eye">Realizacje top.strony</p>
+    <h2 id="wm-h" class="wm-h">{count} stron i sklepów.<br><span>Żadne dwie nie są takie same.</span></h2>
+    <p class="wm-sub">Strony firmowe, sklepy i wizytówki dla firm z Piaseczna, Warszawy i całej Polski. <b>Kliknij dowolny zrzut</b>, żeby zobaczyć cały projekt.</p>
+    <div class="wm-ctl">
+      <a href="/realizacje/" class="wm-all">Zobacz wszystkie realizacje <span aria-hidden="true">→</span></a>
+      <button type="button" class="wm-pause" aria-pressed="false" data-wm-pause>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="i-pause" d="M9 5v14M15 5v14"/><path class="i-play" d="M7 5l12 7-12 7z"/></svg>
+        <span>Zatrzymaj</span>
+      </button>
     </div>
-  ))}
-  <div class="wrap wm-ctl">
-    <a href="/realizacje/" class="tlink">Zobacz wszystkie realizacje →</a>
-    <button type="button" class="wm-pause" aria-pressed="false" data-wm-pause>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="i-pause" d="M9 5v14M15 5v14"/><path class="i-play" d="M7 5l12 7-12 7z"/></svg>
-      <span>Zatrzymaj</span>
-    </button>
   </div>
 </section>
 <script>
-  document.querySelectorAll<HTMLElement>('.wm-track').forEach((tr) => {
-    [...tr.children].forEach((n) => {
-      const c = n.cloneNode(true) as HTMLElement;
-      c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1');
-      tr.appendChild(c);
-    });
-  });
-  document.querySelectorAll<HTMLElement>('.wm').forEach((wm) => {
+  document.querySelectorAll<HTMLElement>('[data-wm]').forEach((wm) => {
     const btn = wm.querySelector<HTMLButtonElement>('[data-wm-pause]');
     btn?.addEventListener('click', () => {
       const on = wm.classList.toggle('is-paused');
       btn.setAttribute('aria-pressed', String(on));
       btn.querySelector('span')!.textContent = on ? 'Wznów' : 'Zatrzymaj';
     });
+    // wejście: kafelki wjeżdżają po kolei, gdy sekcja pojawi się na ekranie
+    if (!('IntersectionObserver' in window)) { wm.classList.add('is-in'); return; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { wm.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.15 });
+    io.observe(wm);
+    // poza ekranem kolumny stoją, żeby nie obciążać przeglądarki
+    new IntersectionObserver(([e]) => wm.classList.toggle('is-off', !e.isIntersecting)).observe(wm);
   });
 </script>
 <style>
-  .wm{position:relative;display:block;width:100%;max-width:100vw;overflow:hidden;padding:24px 0 20px}
-  .wm-row{width:112%;margin-left:-6%;overflow:visible}
-  .wm-r1{transform:rotate(-2.4deg);margin-bottom:44px}
-  .wm-r2{transform:rotate(1.6deg)}
-  .wm-track{display:flex;align-items:flex-start;width:max-content;animation:wm-l 70s linear infinite}
-  .wm-r2 .wm-track{animation:wm-r 80s linear infinite}
-  .wm.is-paused .wm-track{animation-play-state:paused}
-  .wm-card{position:relative;flex:none;margin-right:20px;width:clamp(250px,24vw,360px);aspect-ratio:860/600;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 18px 40px -22px rgba(0,0,0,.55);transition:transform .35s ease}
-  .wm-card:hover{transform:translateY(-6px) rotate(-.6deg)}
+  .wm{--wm-gap:20px;position:relative;width:100%;height:min(860px,100svh);min-height:640px;overflow:hidden;background:var(--bg);border-block:1px solid var(--line);isolation:isolate}
+  .wm-wall{position:absolute;inset:-32% -16% -32% 34%;display:flex;gap:22px;transform:perspective(2200px) rotateX(18deg) rotateY(-12deg) rotate(6deg);transform-origin:50% 40%}
+  .wm-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--wm-gap);animation:wm-up var(--d,85s) linear infinite;will-change:transform}
+  .wm-col.wm-down{animation-name:wm-down}
+  .wm.is-paused .wm-col,.wm.is-off .wm-col{animation-play-state:paused}
+  @keyframes wm-up{from{transform:translateY(0)}to{transform:translateY(calc(-50% - var(--wm-gap) / 2))}}
+  @keyframes wm-down{from{transform:translateY(calc(-50% - var(--wm-gap) / 2))}to{transform:translateY(0)}}
+
+  .wm-card{position:relative;display:block;flex:none;aspect-ratio:860/600;border-radius:12px;transition:transform .3s ease}
+  .wm-in{position:absolute;inset:0;display:block;border-radius:inherit;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 22px 50px -14px rgba(0,0,0,.55);opacity:0;transform:translateY(70px) scale(.94);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease;transition-delay:calc(var(--k) * 70ms)}
+  .wm.is-in .wm-in{opacity:1;transform:none}
   .wm-card img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-  .wm-tag{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(10,14,11,.82);backdrop-filter:blur(6px);color:#fff;font-size:13px}
-  .wm-tag{white-space:nowrap;max-width:calc(100% - 24px)}
+  .wm-card:hover{transform:scale(1.05);z-index:2}
+  .wm-card:hover .wm-in{box-shadow:0 0 0 2px var(--acc),0 30px 70px -10px rgba(0,0,0,.7);transition-delay:0s}
+  .wm-card:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+  .wm-tag{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 20px);padding:6px 11px;border-radius:999px;background:rgba(10,14,11,.82);backdrop-filter:blur(6px);color:#fff;font-size:12.5px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+  .wm-card:hover .wm-tag,.wm-card:focus-visible .wm-tag{opacity:1;transform:none}
   .wm-tag b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
-  .wm-tag small{color:#9BDB66;font-size:12px}
-  .wm-ctl{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
-  .wm-pause{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+  .wm-tag small{color:#9BDB66;font-size:11.5px}
+
+  .wm-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+    linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 95%,transparent) 34%,color-mix(in srgb,var(--bg) 40%,transparent) 52%,transparent 66%),
+    linear-gradient(180deg,var(--bg) 0,transparent 140px,transparent calc(100% - 140px),var(--bg) 100%)}
+  .wm-copy{--wm-left:max(24px,calc((100vw - 1240px) / 2 + 24px));position:absolute;z-index:2;left:var(--wm-left);top:50%;transform:translateY(-50%);max-width:620px;pointer-events:none}
+  .wm-copy :is(a,button){pointer-events:auto}
+  .wm-eye{margin:0 0 18px;display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-t)}
+  .wm-eye::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+  .wm-h{margin:0;font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:clamp(38px,4.4vw,64px);line-height:1;letter-spacing:-.04em;color:var(--ink)}
+  .wm-h span{color:var(--muted)}
+  .wm-sub{margin:24px 0 0;font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:var(--muted);max-width:500px}
+  .wm-sub b{color:var(--ink);font-weight:600}
+  .wm-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+  .wm-all{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,transform .2s}
+  .wm-all:hover{background:var(--acc-hi);transform:translateY(-1px)}
+  .wm-all span{transition:transform .2s}.wm-all:hover span{transform:translateX(3px)}
+  .wm-pause{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
   .wm-pause:hover{border-color:var(--acc);color:var(--ink)}
   .wm-pause .i-play{display:none}
   .wm.is-paused .wm-pause .i-play{display:block}
   .wm.is-paused .wm-pause .i-pause{display:none}
-  @keyframes wm-l{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @keyframes wm-r{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-  @media (max-width:640px){.wm{padding-top:16px}.wm-r1{margin-bottom:36px}.wm-r1{transform:rotate(-3deg)}.wm-r2{transform:rotate(2deg)}.wm-card{width:240px;margin-right:14px}}
-  @media (prefers-reduced-motion:reduce){.wm-track,.wm-r2 .wm-track{animation:none}.wm-row{overflow-x:auto}}
+
+  @media (max-width:860px){
+    .wm{--wm-gap:12px;height:auto;min-height:0;padding:56px 0 0;display:flex;flex-direction:column}
+    .wm-copy{order:-1}
+    .wm-copy{position:relative;left:auto;top:auto;transform:none;max-width:none;padding:0 22px}
+    .wm-wall{position:relative;inset:auto;height:560px;margin:36px -70px 0;gap:12px;transform:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
+    .wm-col:nth-child(n+4){display:none}
+    .wm-col{align-self:flex-start}
+    .wm-card{border-radius:8px}
+    .wm-shade{display:none}
+    .wm-tag{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .wm-col,.wm-col.wm-down{animation:none}
+    .wm-in{opacity:1;transform:none;transition:none}
+  }
 </style>
