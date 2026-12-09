@@ -1,5 +1,5 @@
 ---
-// Pop-up „Zadzwoń” na telefonie: otwiera go przycisk ze słuchawką w nagłówku (.hdr-call, do 640 px).
+// Pop-up „Zadzwoń”: otwiera go każdy link tel: do numeru 501 784 882 na stronie (telefon i komputer).
 // Połączenie zaczyna się dopiero po przesunięciu słuchawki w prawo (chroni przed przypadkowym telefonem).
 const TEL = '+48501784882';
 const BARS = [8,14,22,30,18,26,34,22,14,26,18,10,6,6,10,14,8,18,26,14,30,22,12,24,16,10];
@@ -48,8 +48,7 @@ const BARS = [8,14,22,30,18,26,34,22,14,26,18,10,6,6,10,14,8,18,26,14,30,22,12,2
     const live = dlg.querySelector('[data-cs-live]');
     const liveT = dlg.querySelector('[data-cs-live-t]');
     const sub = dlg.querySelector('[data-cs-sub]');
-    const mq = matchMedia('(max-width:640px)');
-    let timer = 0;
+    let timer = 0, src = 'inne';
 
     const tick = () => {
       const now = new Date();
@@ -69,17 +68,20 @@ const BARS = [8,14,22,30,18,26,34,22,14,26,18,10,6,6,10,14,8,18,26,14,30,22,12,2
     const call = () => {
       dlg.classList.add('is-calling');
       txt.textContent = 'Łączę…';
-      if (window.gtag) window.gtag('event', 'phone_call', { method: 'slide', location: 'header_mobile' });
+      if (window.gtag) window.gtag('event', 'phone_call', { method: 'slide', location: src });
       setTimeout(() => { location.href = 'tel:' + TEL; }, 180);
       setTimeout(close, 1600);
     };
 
     document.addEventListener('click', (e) => {
-      const a = e.target.closest && e.target.closest('.hdr-call');
-      if (!a || !mq.matches) return;
+      const a = e.target.closest && e.target.closest('a[href^="tel:"]');
+      if (!a || a.getAttribute('href').replace(/\D/g, '').slice(-9) !== '501784882') return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
+      const sec = a.closest('header,footer,section,dialog,nav,aside');
+      src = a.className.split(' ')[0] || (sec && (sec.id || sec.className.split(' ')[0])) || 'link';
       open();
-    });
+    }, true);
     dlg.querySelectorAll('[data-cs-close]').forEach((b) => b.addEventListener('click', close));
     dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });

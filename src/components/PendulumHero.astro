@@ -95,14 +95,14 @@ const layerStyle = (s: State) => `--bg:${s.bg};--fg:${s.fg};--sub:${s.sub}` + (s
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let W = 0, H = 0, off = 0, L = 0, need = 0, AMP = 0.6, tw = 64;
-    let K = Math.pow((2 * Math.PI) / 3.6, 2);
+    let K = Math.pow((2 * Math.PI) / 4.2, 2);
     const hdr = document.querySelector<HTMLElement>('.hdr');
     const measure = () => {
       if (hdr) stage.style.setProperty('--ph-top', hdr.offsetHeight + 'px');
       W = stage.clientWidth; H = stage.clientHeight; tw = tile.offsetWidth;
       off = 2;
       const narrow = W < 700;
-      K = Math.pow((2 * Math.PI) / (narrow ? 5.4 : 3.6), 2); // telefon: wolniejsze wahnięcie
+      K = Math.pow((2 * Math.PI) / (narrow ? 6.2 : 4.2), 2); // telefon: wolniejsze wahnięcie
       L = narrow ? H * 0.55 : Math.min(H * 0.56, W / 2 - tw * 1.25);
       need = Math.atan((W / 2) / (off + H));
       // komputer: 170° łącznie; telefon: węższe wahanie, logo wisi nad hasłem
