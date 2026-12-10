@@ -9,14 +9,13 @@ const TEL = '+48501784882';
     <h2 id="cs-h" class="cs-h">Porozmawiajmy</h2>
 
     <div class="cs-card">
-      <div class="cs-rings" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="cs-top">
         <span class="cs-live" data-cs-live><i></i><span data-cs-live-t>Online</span></span>
         <span class="cs-clock">Piaseczno · <b data-cs-clock>--:--</b></span>
       </div>
 
       <div class="cs-av">
-        <img src="/img/kamil-piech-call.webp" alt="Kamil Piech" width="180" height="180" loading="lazy" decoding="async">
+        <img src="/img/kamil-piech-call.webp" alt="Kamil Piech" width="188" height="188" loading="lazy" decoding="async">
       </div>
       <p class="cs-name">Kamil Piech</p>
       <p class="cs-sub" data-cs-sub>Odbieram osobiście · pn–pt 9–20</p>
@@ -121,13 +120,7 @@ const TEL = '+48501784882';
   .cs-h{margin:0 48px 22px 6px;font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:30px;line-height:1.08;letter-spacing:-.03em;color:#F3F6F1}
   .cs-h em{display:block;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:36px;letter-spacing:-.01em;color:#9BDB66}
 
-  .cs-card{position:relative;overflow:hidden;padding:18px 16px 16px;border-radius:24px;background:radial-gradient(120% 70% at 50% 30%,#141c15,#0b0f0c 70%);border:1px solid rgba(255,255,255,.08);text-align:center}
-  .cs-rings{position:absolute;left:50%;top:150px;width:0;height:0;pointer-events:none}
-  .cs-rings i{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;border:1px solid rgba(155,219,102,.28);animation:cs-ring 3.6s ease-out infinite}
-  .cs-rings i:nth-child(1){--s:210px}
-  .cs-rings i:nth-child(2){--s:330px;animation-delay:.5s;border-color:rgba(155,219,102,.18)}
-  .cs-rings i:nth-child(3){--s:460px;animation-delay:1s;border-color:rgba(155,219,102,.1)}
-  @keyframes cs-ring{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  .cs-card{position:relative;overflow:hidden;padding:18px 16px 16px;border-radius:24px;background:#0d120e;border:1px solid rgba(255,255,255,.08);text-align:center}
   .cs-top{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
   .cs-live{display:inline-flex;align-items:center;gap:8px;color:#F3F6F1}
   .cs-live i{width:12px;height:12px;border-radius:50%;background:#3DD16B;box-shadow:0 0 0 4px rgba(61,209,107,.2);animation:cs-dot 1.6s ease-in-out infinite}
@@ -135,7 +128,7 @@ const TEL = '+48501784882';
   @keyframes cs-dot{50%{box-shadow:0 0 0 8px rgba(61,209,107,0)}}
   .cs-clock{color:#8C978A}.cs-clock b{font-weight:500;color:#C3CCC0}
 
-  .cs-av{position:relative;width:136px;height:136px;margin:26px auto 0;border-radius:50%;padding:4px;background:#60AD26;box-shadow:0 0 0 6px rgba(96,173,38,.16),0 0 60px rgba(155,219,102,.35)}
+  .cs-av{position:relative;width:188px;height:188px;margin:24px auto 0;border-radius:50%;padding:3px;background:#60AD26}
   .cs-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #050706}
   .cs-name{position:relative;margin:18px 0 0;font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;color:#F3F6F1}
   .cs-sub{position:relative;margin:4px 0 22px;font-size:15px;color:#9aa598}
@@ -162,6 +155,6 @@ const TEL = '+48501784882';
   .cs-num{position:relative;margin:12px 0 0;font-size:14px;letter-spacing:.06em;color:#8C978A}
 
   @media (min-width:641px){.cs-box{left:50%;right:auto;bottom:50%;width:400px;translate:-50% 50%}}
-  @media (max-height:700px){.cs-av{width:104px;height:104px;margin-top:16px}.cs-h{font-size:26px}.cs-h em{font-size:30px}.cs-rings{top:126px}}
-  @media (prefers-reduced-motion:reduce){.cs-rings i,.cs-live i,.cs-txt,.cs-chev svg,.cs-knob,.cs-knob svg{animation:none}.cs-txt{color:#c3ccc0;background:none}}
+  @media (max-height:700px){.cs-av{width:150px;height:150px;margin-top:16px}.cs-h{font-size:26px}.cs-h em{font-size:30px}}
+  @media (prefers-reduced-motion:reduce){.cs-live i,.cs-txt,.cs-chev svg,.cs-knob,.cs-knob svg{animation:none}.cs-txt{color:#c3ccc0;background:none}}
 </style>
