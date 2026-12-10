@@ -12,10 +12,10 @@ interface Props {
 }
 const {
   states = [
-    { t: 'Pomożemy Ci zbudować markę', bg: '#0F1F12', fg: '#F3F6F1', sub: '#9BDB66' },
-    { t: 'która zdominuje konkurencję', bg: '#60AD26', fg: '#0A0E0B', sub: '#0A0E0B' },
-    { t: 'Twój sukces', bg: '#F3F6F1', fg: '#141914', sub: '#3F7A15' },
-    { t: 'to nasz sukces', bg: '#0A0E0B', fg: '#9BDB66', sub: '#F3F6F1' },
+    { t: 'Pomożemy Ci zbudować markę', bg: '#0A0E0B', fg: '#F3F6F1', sub: '#9BDB66' },
+    { t: 'która zdominuje konkurencję', bg: '#F3F6F1', fg: '#0A0E0B', sub: '#3F7A15' },
+    { t: 'Twój sukces', bg: '#0A0E0B', fg: '#F3F6F1', sub: '#9BDB66' },
+    { t: 'to nasz sukces', bg: '#F3F6F1', fg: '#0A0E0B', sub: '#3F7A15' },
   ],
   sub = 'Strony · SEO · Google Ads · Meta Ads · Social media',
   herb,
@@ -55,7 +55,7 @@ const layerStyle = (s: State) => `--bg:${s.bg};--fg:${s.fg};--sub:${s.sub}` + (s
   :global(.hero.hero-ph){padding-top:0}
   :global(.hero.hero-ph > .wrap){margin-top:64px}
   .ph{margin:0;padding:0}
-  .ph-stage{position:relative;height:calc(100svh - var(--ph-top,80px));min-height:460px;border-radius:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#0F1F12}
+  .ph-stage{position:relative;height:calc(100svh - var(--ph-top,80px));min-height:460px;border-radius:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#0A0E0B}
   .ph-layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 6% 15vh;background:var(--bg);color:var(--fg);visibility:hidden}
   .ph-layer.is-cur,.ph-layer.is-next{visibility:visible}
   .ph-layer.is-next{z-index:2}
