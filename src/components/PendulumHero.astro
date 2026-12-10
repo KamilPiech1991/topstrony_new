@@ -32,8 +32,9 @@ const layerStyle = (s: State) => `--bg:${s.bg};--fg:${s.fg};--sub:${s.sub}` + (s
 <div class="ph h-in" data-ph>
   <p class="sr-only">{label}{proof && ' Ocena 5,0 na 5 w Google, 20 opinii.'}</p>
   <div class="ph-stage" data-ph-stage>
-    {states.map((s, i) => (
-      <div aria-hidden="true" class={`ph-layer${s.img ? ' has-img' : ''}${i === 0 ? ' is-cur' : ''}`} data-ph-layer style={layerStyle(s)}>
+    <div aria-hidden="true" class={`ph-layer ph-blank${states[0].img ? ' has-img' : ''} is-cur`} data-ph-layer style={layerStyle(states[0])}></div>
+    {states.map((s) => (
+      <div aria-hidden="true" class={`ph-layer${s.img ? ' has-img' : ''}`} data-ph-layer style={layerStyle(s)}>
         <p class="ph-t">{s.t}</p>
         <p class="ph-sub">{sub}</p>
         {proof && <span class="ph-proof"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="ph-st"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg></span><span><b>5,0</b> w Google · 20 opinii</span></span>}
@@ -113,6 +114,8 @@ const layerStyle = (s: State) => `--bg:${s.bg};--fg:${s.fg};--sub:${s.sub}` + (s
     stage.style.setProperty('--rope', layers[0].style.getPropertyValue('--fg'));
     let cur = 0, theta = -AMP, omega = 0, armed = false, aMin = 0, aMax = 0, swings = 0, lastSign = 0;
     let dragging = false, lastT = 0, visible = true;
+    // warstwa 0 to pusta plansza na start; potem hasła 1..n w kółko
+    const nextI = (c: number) => (c + 1 < layers.length ? c + 1 : 1);
 
     const show = () => {
       const cx = W / 2, px = cx + Math.sin(theta) * L, py = -off + Math.cos(theta) * L;
@@ -120,7 +123,7 @@ const layerStyle = (s: State) => `--bg:${s.bg};--fg:${s.fg};--sub:${s.sub}` + (s
       knot.setAttribute('cx', String(cx));
       line.setAttribute('x2', String(px)); line.setAttribute('y2', String(py));
       tile.style.transform = `translate(${px - tw / 2}px, ${py}px) rotate(${(-theta * 180) / Math.PI}deg)`;
-      const nx = layers[(cur + 1) % layers.length];
+      const nx = layers[nextI(cur)];
       if (armed) {
         const R = (off + H) * 3, pts = [`${cx}px ${-off}px`];
         for (let i = 0; i <= 8; i++) {
@@ -136,13 +139,13 @@ const layerStyle = (s: State) => `--bg:${s.bg};--fg:${s.fg};--sub:${s.sub}` + (s
       if (armed || finishing) { pendingArm = true; return; }
       pendingArm = false;
       armed = true; aMin = aMax = theta;
-      const nx = layers[(cur + 1) % layers.length];
+      const nx = layers[nextI(cur)];
       nx.style.clipPath = 'polygon(0 0,0 0,0 0)';
       nx.classList.add('is-next');
     };
     const commit = () => {
       const prev = layers[cur];
-      cur = (cur + 1) % layers.length;
+      cur = nextI(cur);
       const nx = layers[cur];
       nx.classList.remove('is-next'); nx.classList.add('is-cur'); nx.style.clipPath = '';
       prev.classList.remove('is-cur');
@@ -180,7 +183,9 @@ const layerStyle = (s: State) => `--bg:${s.bg};--fg:${s.fg};--sub:${s.sub}` + (s
       requestAnimationFrame(step);
     };
 
-    if (reduce) { theta = 0.12; show(); return; }
+    if (reduce) { layers[0].classList.remove('is-cur'); layers[1].classList.add('is-cur'); cur = 1; theta = 0.12; show(); return; }
+    // pierwsze wahnięcie odsłania pierwsze hasło
+    arm();
 
     // Złap i rzuć
     let prevA = 0, prevTime = 0;
