@@ -114,3 +114,4 @@
 .kb-faq-item summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;color:var(--acc-t);transition:transform .25s ease}
 .kb-faq-item[open] summary::after{transform:rotate(45deg)}
 .kb-faq-item p{margin:0 0 18px;font-size:17px;line-height:1.75}
+@media (max-width:640px){.kb-prose table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}.kb-prose th,.kb-prose td{min-width:110px}}
