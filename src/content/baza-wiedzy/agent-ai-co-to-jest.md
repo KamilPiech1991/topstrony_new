@@ -78,6 +78,6 @@ Agent może się pomylić tak samo pewnym tonem jak zwykły czat. Różnica pole
 
 ## Od czego zacząć?
 
-Jeśli dopiero zaczynasz z AI, najpierw dobrze poznaj jednego asystenta. Pomoże w tym porównanie [ChatGPT, Gemini, Claude i Copilota](/baza-wiedzy/chatgpt-gemini-claude-copilot-porownanie/) oraz poradnik [jak napisać dobry prompt](/baza-wiedzy/jak-napisac-dobry-prompt/). Instrukcja dla agenta to w praktyce bardzo dobry, rozbudowany prompt.
+Jeśli dopiero zaczynasz z AI, najpierw dobrze poznaj jednego asystenta. Pomoże w tym porównanie [ChatGPT, Gemini, Claude i Copilota](/baza-wiedzy/chatgpt-gemini-claude-copilot-porownanie/) oraz poradnik [jak napisać dobry prompt](/baza-wiedzy/jak-napisac-dobry-prompt/). Instrukcja dla agenta to w praktyce bardzo dobry, rozbudowany prompt. Jeśli wybierasz między dwoma agentami dostępnymi w Polsce, zobacz nasze [porównanie agentów AI: GPT dots vs Muse](/baza-wiedzy/gpt-dots-vs-muse/).
 
 Raporty z kampanii, o których mowa wyżej, przygotowujemy klientom w ramach [prowadzenia Google Ads](/uslugi/google-ads/).

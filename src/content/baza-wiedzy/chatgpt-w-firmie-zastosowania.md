@@ -116,6 +116,6 @@ Szczegółowo opisujemy to w poradniku [jak napisać dobry prompt](/baza-wiedzy/
 
 ## Od czego zacząć?
 
-Wybierz jedno zadanie, które zajmuje Ci najwięcej czasu co tydzień, na przykład posty albo odpowiedzi na maile. Przez dwa tygodnie rób je z pomocą ChatGPT i zapisuj polecenia, które zadziałały. Po miesiącu będziesz mieć własną bibliotekę promptów, która realnie przyspiesza pracę.
+Wybierz jedno zadanie, które zajmuje Ci najwięcej czasu co tydzień, na przykład posty albo odpowiedzi na maile. Przez dwa tygodnie rób je z pomocą ChatGPT i zapisuj polecenia, które zadziałały. Po miesiącu będziesz mieć własną bibliotekę promptów, która realnie przyspiesza pracę. Gdy będziesz gotów oddać AI całe zadania, a nie tylko pojedyncze teksty, przeczytaj porównanie [GPT dots vs Muse](/baza-wiedzy/gpt-dots-vs-muse/).
 
 Jeśli wolisz, żeby treści i kampanie prowadził ktoś za Ciebie, zobacz, jak pracujemy przy [prowadzeniu social mediów](/uslugi/social-media/).

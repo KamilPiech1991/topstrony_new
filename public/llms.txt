@@ -33,6 +33,7 @@
 - [Agent AI: co to jest i jak może pracować w małej firmie](https://topstrony.pl/baza-wiedzy/agent-ai-co-to-jest/)
 - [Rolki dla firmy lokalnej: jak nagrywać](https://topstrony.pl/baza-wiedzy/rolki-dla-firmy-lokalnej/)
 - [Google Ads czy SEO?](https://topstrony.pl/baza-wiedzy/google-ads-czy-seo/): porównanie kosztu, czasu efektu i trwałości Google Ads oraz SEO dla małej firmy, z planem połączenia obu kanałów.
+- [GPT dots vs Muse. Który agent AI jest lepszy?](https://topstrony.pl/baza-wiedzy/gpt-dots-vs-muse/): porównanie ChatGPT dots i Muse od Meta w 13 obszarach, z dostępnością w Polsce, cenami i werdyktem dla małej firmy.
 - [Algorytm Instagrama 2026: jak zwiększyć zasięgi](https://topstrony.pl/baza-wiedzy/algorytm-instagrama-2026/)
 - [Ile kosztuje reklama na Facebooku i Instagramie](https://topstrony.pl/baza-wiedzy/ile-kosztuje-reklama-na-facebooku-i-instagramie/)
 - [TikTok Shop w Polsce: jak zacząć sprzedawać](https://topstrony.pl/baza-wiedzy/tiktok-shop-w-polsce/)
