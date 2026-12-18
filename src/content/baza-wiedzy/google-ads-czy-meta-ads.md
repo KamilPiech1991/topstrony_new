@@ -83,3 +83,5 @@ Nie podam jednej kwoty, bo byłaby nieuczciwa. Budżet zależy od kosztu klikni�
 ## Podsumowanie
 
 **Google Ads łapie klientów, którzy już szukają, a Meta Ads sprawia, że w ogóle zaczynają o Tobie myśleć.** W większości firm usługowych zaczynamy od Google, a Meta dokładamy jako wsparcie i remarketing. Jeśli chcesz dobrać kanały do swojej branży, zajrzyj do usługi [kampanie Google i Meta Ads](/uslugi/kampanie-google-meta-ads/) albo [napisz do nas](/kontakt/).
+
+Zastanawiasz się raczej nad reklamą albo pozycjonowaniem? Porównanie kosztu, czasu efektu i trwałości znajdziesz w artykule [Google Ads czy SEO](/baza-wiedzy/google-ads-czy-seo/).

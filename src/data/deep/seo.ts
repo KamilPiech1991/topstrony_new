@@ -153,6 +153,7 @@ export default {
     ['Sklepy internetowe', 'Sklep z poprawną strukturą kategorii i danymi produktów od startu.', '/uslugi/sklepy-internetowe/', I.cart],
   ],
   kb: [
+    ['google-ads-czy-seo', 'Google Ads czy SEO? Co wybrać, żeby nie przepalać budżetu?'],
     ['seo-aeo-geo-co-dziala-w-2026', 'SEO, AEO i GEO w 2026 roku: co naprawdę działa według Google?'],
     ['profil-firmy-w-google-jak-zoptymalizowac', 'Profil Firmy w Google: jak go ustawić, żeby klienci dzwonili?'],
     ['opinie-google-jak-zdobywac-i-odpowiadac', 'Opinie Google: jak je zbierać i odpowiadać'],

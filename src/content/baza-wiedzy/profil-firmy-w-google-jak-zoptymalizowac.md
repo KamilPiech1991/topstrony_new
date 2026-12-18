@@ -76,4 +76,4 @@ Nazwa, adres i telefon powinny wyglądać tak samo na stronie, w Profilu Firmy, 
 
 ## Podsumowanie
 
-**Dobrze prowadzony Profil Firmy w Google to najtańsze źródło telefonów dla firmy lokalnej.** Najwięcej dają trafna kategoria główna, prawdziwe zdjęcia, regularne opinie z odpowiedziami i spójne dane w całym internecie. Jeśli chcesz, żebyśmy przejrzeli Twoją wizytówkę, [napisz do nas](/kontakt/). Lokalne SEO jest częścią naszej usługi [pozycjonowania](/uslugi/pozycjonowanie-seo/).
+**Dobrze prowadzony Profil Firmy w Google to najtańsze źródło telefonów dla firmy lokalnej.** Najwięcej dają trafna kategoria główna, prawdziwe zdjęcia, regularne opinie z odpowiedziami i spójne dane w całym internecie. Jeśli chcesz, żebyśmy przejrzeli Twoją wizytówkę, [napisz do nas](/kontakt/). Lokalne SEO jest częścią naszej usługi [pozycjonowania](/uslugi/pozycjonowanie-seo/). Jeśli zastanawiasz się, czy zamiast tego postawić na reklamy, zajrzyj do porównania [Google Ads czy SEO](/baza-wiedzy/google-ads-czy-seo/).
