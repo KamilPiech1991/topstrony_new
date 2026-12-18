@@ -97,7 +97,7 @@
 .kb-li:hover{border-color:#0A66C2;color:#0A66C2}
 @media (max-width:520px){.kb-author{grid-template-columns:1fr;text-align:left}}
 
-.kb-tldr{margin:0 0 40px;padding:24px 28px;border-radius:20px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--acc)}
+.kb-tldr{margin:0 0 40px;padding:24px 28px;border-radius:20px;background:var(--surface);border:0;box-shadow:none}
 .kb-tldr b{display:block;font-family:Poppins,sans-serif;font-size:17px;color:var(--ink)}
 .kb-tldr ul{margin:12px 0 0;padding-left:1.2em}
 .kb-tldr li{margin:0 0 8px;font-size:16px;line-height:1.6}
