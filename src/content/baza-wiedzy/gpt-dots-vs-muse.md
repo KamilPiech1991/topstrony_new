@@ -63,7 +63,7 @@ Różnica w DNA jest prosta. Dots wyrosły z ChatGPT, czyli narzędzia do pracy 
 | Własny komputer | Tak, komputer i przeglądarka w chmurze | Tak, wirtualny komputer i przeglądarka | Remis |
 | Praca w tle | Tak, między rozmowami, z harmonogramem | Tak, zadania cykliczne, przypomnienia i raporty | Remis |
 | Pamięć | Pamięć ChatGPT i własne notatki dota | Pamięć o Tobie, celach i sposobie pracy, wspólna w aplikacji i WhatsAppie | Muse o włos |
-| Aplikacje | Katalog aplikacji ChatGPT, m.in. Slack, oraz Codex | Poczta, kalendarz, Instagram, Shopify, Stripe i lokalni partnerzy | Dots |
+| Aplikacje | Katalog aplikacji ChatGPT, m.in. Slack, oraz Codex | Poczta, kalendarz, Instagram, usługi typu Spotify czy OpenTable i lokalni partnerzy | Dots |
 | Facebook, Instagram, WhatsApp | Brak natywnej integracji | Konta z Centrum kont Meta, czat w WhatsAppie | Muse |
 | Strony firmowe i Meta Ads | Brak natywnej integracji | Muse for Small Business w USA, Kanadzie, Wielkiej Brytanii i kilku innych krajach, w Polsce jeszcze nie | Muse, ale poza Polską |
 | Programowanie | Codex i zadania kodowania w chmurze | Buduje narzędzia, strony i automatyzacje, bez ekosystemu Codexa | Dots |
@@ -112,7 +112,7 @@ Tu dots wygrywają bez dyskusji.
 
 Dot korzysta z aplikacji podłączonych do ChatGPT, łączy się ze Slackiem i deleguje zadania programistyczne do Codexa. Katalog narzędzi do pracy zespołowej i SaaS jest u OpenAI po prostu szerszy.
 
-Muse ma konektory do poczty, kalendarza, Instagrama, Shopify, Stripe i usług konsumenckich, a w Europie także do lokalnych partnerów. Na tle OpenAI to wciąż węższy katalog, nastawiony bardziej na sprawy osobiste i zakupy niż na pracę zespołową.
+Muse ma konektory do poczty, kalendarza, Instagrama i usług konsumenckich, takich jak Spotify, OpenTable czy Ticketmaster, a w Europie także do lokalnych partnerów. Na tle OpenAI to wciąż węższy katalog, nastawiony bardziej na sprawy osobiste i zakupy niż na pracę zespołową.
 
 Jeśli Twoja firma żyje w Slacku i narzędziach SaaS, dots połączą się z większą częścią Twojego dnia pracy.
 
